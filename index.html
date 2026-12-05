@@ -1,0 +1,2985 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gana con Celiannys | Un Boleto Mil Posibilidades</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --color-primary: #d4af37;
+      --color-primary-light: #f3d066;
+      --color-secondary: #9b2c56;
+      --color-bg: #0f0f12;
+      --color-card: #18181f;
+      --color-text: #f4f4f6;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-brand {
+      font-family: 'Cinzel', serif;
+    }
+
+    .bg-theme-main { background-color: var(--color-bg); }
+    .bg-theme-card { background-color: var(--color-card); }
+    .text-theme-primary { color: var(--color-primary); }
+    .bg-theme-primary { background-color: var(--color-primary); }
+    .border-theme-primary { border-color: var(--color-primary); }
+    .text-theme-secondary { color: var(--color-secondary); }
+    .bg-theme-secondary { background-color: var(--color-secondary); }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 50%, var(--color-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--color-primary) 0%, #b58d22 100%);
+      color: #0f0f12;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 20px -4px rgba(212, 175, 55, 0.45);
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 25px -4px rgba(212, 175, 55, 0.6);
+    }
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-wine {
+      background: linear-gradient(135deg, var(--color-secondary) 0%, #6e1a3a 100%);
+      color: #ffffff;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .btn-wine:hover {
+      filter: brightness(1.12);
+    }
+
+    .glass-panel {
+      background: rgba(24, 24, 31, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0f0f12; }
+    ::-webkit-scrollbar-thumb { background: #32323e; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+    }
+    .animate-pulse-glow { animation: pulseGlow 2.4s infinite; }
+
+    .ticket-btn {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+    .ticket-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('client')">
+        <div id="navLogoContainer" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-amber-400/40 bg-black/60 flex items-center justify-center shrink-0 shadow-lg">
+          <!-- Custom SVG Crown Logo matching user brand image -->
+          <svg viewBox="0 0 120 120" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crownGrad" x1="15" y1="20" x2="105" y2="95" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f3d066"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#9b2c56"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="24" r="6" stroke="url(#crownGrad)" stroke-width="3.5"/>
+            <circle cx="25" cy="42" r="5.5" stroke="url(#crownGrad)" stroke-width="3.5"/>
+            <circle cx="95" cy="42" r="5.5" stroke="url(#crownGrad)" stroke-width="3.5"/>
+            <path d="M26 53L34 88H86L94 53L69 72L60 36L51 72L26 53Z" stroke="url(#crownGrad)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M31 68L60 80L89 68" stroke="url(#crownGrad)" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="headerBrandTitle" class="font-brand font-bold text-base sm:text-xl tracking-wider gold-gradient-text leading-tight">
+            GANA CON CELIANNYS
+          </h1>
+          <p id="headerBrandSubtitle" class="text-[10px] sm:text-xs tracking-[0.18em] text-amber-200/75 uppercase">
+            Un boleto mil posibilidades
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Active Vendor Referral Badge (if ?ref= is active) -->
+        <div id="activeReferralPill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-xs text-amber-200">
+          <i class="fa-solid fa-user-tag text-theme-primary"></i>
+          <span>Asesor: <strong id="activeReferralName" class="text-white"></strong></span>
+        </div>
+
+        <!-- View Switcher Buttons -->
+        <button id="btnClientView" onclick="switchView('client')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/40 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-ticket"></i>
+          <span class="hidden sm:inline">Boletos</span>
+        </button>
+
+        <button id="btnAdminView" onclick="openAdminAccess()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 hover:bg-white/10 text-gray-200 border border-white/10 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders text-theme-primary"></i>
+          <span>Panel Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CLIENT / PUBLIC VIEW ==================== -->
+  <main id="clientView" class="flex-1">
+    <!-- Hero Banner Section (Editable from Admin) -->
+    <section class="relative overflow-hidden border-b border-amber-500/15">
+      <div id="heroBannerBg" class="relative min-h-[290px] sm:min-h-[360px] flex items-center justify-center bg-gradient-to-br from-[#171219] via-[#0f0f12] to-[#1f1018]">
+        <!-- Uploaded Banner Image Layer -->
+        <img id="heroBannerImg" src="" alt="Banner Promocional" class="hidden absolute inset-0 w-full h-full object-cover opacity-45" />
+        <!-- Luxury Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0f0f12] via-[#0f0f12]/65 to-transparent"></div>
+        <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full blur-3xl opacity-20 pointer-events-none" style="background: var(--color-primary);"></div>
+        <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-25 pointer-events-none" style="background: var(--color-secondary);"></div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 py-10 sm:py-14 text-center flex flex-col items-center">
+          <!-- Center Emblem / Uploaded Logo -->
+          <div id="heroLogoWrapper" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl p-1.5 bg-gradient-to-br from-amber-400/50 via-transparent to-rose-700/50 shadow-2xl mb-4 backdrop-blur-md">
+            <div id="heroLogoInner" class="w-full h-full rounded-xl bg-[#121216] flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 120 120" class="w-20 h-20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="24" r="6" stroke="#f3d066" stroke-width="3.5"/>
+                <circle cx="25" cy="42" r="5.5" stroke="#d4af37" stroke-width="3.5"/>
+                <circle cx="95" cy="42" r="5.5" stroke="#d4af37" stroke-width="3.5"/>
+                <path d="M26 53L34 88H86L94 53L69 72L60 36L51 72L26 53Z" stroke="#e5be53" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M31 68L60 80L89 68" stroke="#9b2c56" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <span id="heroBadgeTag" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-amber-500/15 text-amber-300 border border-amber-400/30 mb-3">
+            <i class="fa-solid fa-crown text-[11px]"></i> Dinámica Promocional Activa
+          </span>
+
+          <h2 id="heroMainTitle" class="font-brand text-3xl sm:text-5xl font-extrabold tracking-wide gold-gradient-text mb-2">
+            GANA CON CELIANNYS
+          </h2>
+          <p id="heroSubTitle" class="text-sm sm:text-lg text-gray-200 max-w-2xl font-medium">
+            Un boleto mil posibilidades — Elige tus números favoritos, asegura tu participación y disfruta de grandes beneficios.
+          </p>
+
+          <!-- Dynamic Selector Tabs -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2" id="publicDynamicTabs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+      <!-- Active Dynamic Details + Progress + Live Reservation Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Dynamic Info Card -->
+        <div class="lg:col-span-2 bg-theme-card rounded-2xl p-5 sm:p-6 border border-white/10 shadow-xl relative overflow-hidden">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h3 id="dynTitle" class="text-2xl sm:text-3xl font-extrabold text-white">Dinámica #1</h3>
+                <span id="dynModeBadge" class="px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-rose-900/50 text-rose-200 border border-rose-500/30">
+                  Terminales (00 - 99)
+                </span>
+                <span id="dynFreeBadge" class="hidden px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                  <i class="fa-solid fa-gift mr-1"></i> Dinámica Gratuita
+                </span>
+              </div>
+              <p id="dynDescription" class="text-gray-300 text-sm sm:text-base mt-2">
+                Participa seleccionando tus boletos digitales. Validación rápida y transparente.
+              </p>
+            </div>
+
+            <!-- Ticket Price Box -->
+            <div id="dynPriceContainer" class="bg-black/40 border border-amber-500/30 rounded-2xl px-4 py-3 text-right shrink-0">
+              <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Valor por Boleto</span>
+              <div id="dynPriceUsd" class="text-xl sm:text-2xl font-extrabold text-theme-primary">$5.00 USD</div>
+              <div id="dynPriceBs" class="text-sm font-semibold text-gray-200">Bs. 240.00</div>
+              <div id="dynExchangeNote" class="text-[10px] text-gray-400 mt-0.5">Tasa: Bs. 48.00 / $</div>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mt-4">
+            <div class="flex justify-between text-xs sm:text-sm font-medium mb-1.5">
+              <span class="text-gray-300">Disponibilidad de boletos</span>
+              <span id="dynProgressText" class="text-theme-primary font-bold">0% ocupado</span>
+            </div>
+            <div class="w-full h-3 bg-black/60 rounded-full overflow-hidden p-0.5 border border-white/10">
+              <div id="dynProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+              <div class="bg-black/35 rounded-xl p-2.5 border border-white/5">
+                <span class="block text-xs text-gray-400">Disponibles</span>
+                <strong id="statAvailable" class="text-base sm:text-lg text-emerald-400 font-bold">0</strong>
+              </div>
+              <div class="bg-black/35 rounded-xl p-2.5 border border-white/5">
+                <span class="block text-xs text-gray-400">Reservados (9m)</span>
+                <strong id="statReserved" class="text-base sm:text-lg text-amber-400 font-bold">0</strong>
+              </div>
+              <div class="bg-black/35 rounded-xl p-2.5 border border-white/5">
+                <span class="block text-xs text-gray-400">Confirmados</span>
+                <strong id="statSold" class="text-base sm:text-lg text-rose-400 font-bold">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awarded Numbers / Results Card -->
+        <div class="bg-theme-card rounded-2xl p-5 sm:p-6 border border-amber-500/25 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-bold text-lg text-white flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-theme-primary"></i>
+                <span>Números Premiados</span>
+              </h4>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Oficial</span>
+            </div>
+            <p class="text-xs text-gray-400 mb-4">Resultados publicados de nuestras dinámicas recientes y vigentes.</p>
+            <div id="awardedNumbersList" class="space-y-2.5 max-h-[210px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+            <span>¿Dudas con tu boleto?</span>
+            <a id="cardSupportWhatsapp" href="https://wa.me/584129917196" target="_blank" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+              <i class="fa-brands fa-whatsapp"></i> Soporte Directo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Selection Grid & Cart Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left 8 Cols: Number Selector / Random Blind Selector -->
+        <div class="lg:col-span-8 bg-theme-card rounded-2xl p-4 sm:p-6 border border-white/10 shadow-xl space-y-5">
+
+          <!-- Hybrid Mode Switcher (Shown ONLY when selectionMode === 'both') -->
+          <div id="hybridModeToggleBar" class="hidden p-1.5 rounded-2xl bg-black/55 border border-amber-500/25 grid grid-cols-2 gap-1.5">
+            <button type="button" id="btnChooseManualTab" onclick="setClientActiveSubMode('manual')"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-400 text-black">
+              <i class="fa-solid fa-hand-pointer"></i>
+              <span>Elegir Mis Números</span>
+            </button>
+            <button type="button" id="btnChooseRandomTab" onclick="setClientActiveSubMode('random')"
+              class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-gray-300 hover:bg-white/10">
+              <i class="fa-solid fa-shuffle"></i>
+              <span>Al Azar (Números Sorpresa)</span>
+            </button>
+          </div>
+
+          <!-- BLIND RANDOM MODE PANEL (Hidden numbers until receipt upload) -->
+          <div id="blindRandomSelectorPanel" class="hidden space-y-5">
+            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-black/70 via-[#1b1520] to-black/70 border border-amber-400/35 text-center space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-theme-primary text-2xl shadow-lg">
+                <i class="fa-solid fa-user-secret"></i>
+              </div>
+              <div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                  <i class="fa-solid fa-lock mr-1"></i> Asignación 100% Aleatoria y Confidencial
+                </span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-3">¿Cuántos boletos deseas adquirir?</h3>
+                <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mt-1.5">
+                  Tus números se mantendrán <strong class="text-amber-300">totalmente ocultos</strong> durante la reserva. Se asignarán al azar y se revelarán inmediatamente en tu <strong class="text-white">Comprobante Oficial</strong> al subir tu capture de pago.
+                </p>
+              </div>
+
+              <!-- Quantity Stepper -->
+              <div class="flex items-center justify-center gap-3 pt-2">
+                <button type="button" onclick="adjustRandomTicketQty(-1)" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xl border border-white/15 transition">
+                  -
+                </button>
+                <div class="w-28 bg-black/70 border-2 border-amber-400/60 rounded-2xl py-2 px-3 text-center">
+                  <input type="number" id="randomQtyInput" min="1" max="500" value="1" onchange="setRandomTicketQty(this.value)"
+                    class="w-full bg-transparent text-center font-mono text-2xl sm:text-3xl font-extrabold text-theme-primary outline-none" />
+                  <span class="text-[10px] uppercase tracking-wider text-gray-400 block">Boletos</span>
+                </div>
+                <button type="button" onclick="adjustRandomTicketQty(1)" class="w-12 h-12 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xl border border-white/15 transition">
+                  +
+                </button>
+              </div>
+
+              <!-- Quick Quantity Boosters -->
+              <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button type="button" onclick="adjustRandomTicketQty(1)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/30 transition">+1 Boleto</button>
+                <button type="button" onclick="adjustRandomTicketQty(2)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/30 transition">+2 Boletos</button>
+                <button type="button" onclick="adjustRandomTicketQty(5)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/30 transition">+5 Boletos</button>
+                <button type="button" onclick="adjustRandomTicketQty(10)" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/30 transition">+10 Boletos</button>
+                <button type="button" onclick="setRandomTicketQty(1)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-gray-400 border border-white/10 transition">Reiniciar</button>
+              </div>
+
+              <!-- Blind Tickets Visual Preview -->
+              <div class="pt-3 border-t border-white/10">
+                <span class="text-xs text-gray-400 block mb-2">Vista previa de tu paquete reservado:</span>
+                <div id="blindMysteryBadges" class="flex flex-wrap justify-center gap-2 max-h-36 overflow-y-auto p-2">
+                  <!-- Populated dynamically with sealed mystery badges -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MANUAL GRID SELECTOR PANEL -->
+          <div id="manualGridSelectorPanel">
+            <!-- Controls Toolbar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                  <i class="fa-solid fa-grid-2 text-theme-primary"></i>
+                  <span>Selecciona tus Boletos</span>
+                </h3>
+                <p class="text-xs text-gray-400 mt-0.5">Toca los números deseados para agregarlos a tu reserva temporal de 9 minutos.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="pickRandomTicket()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir al Azar
+                </button>
+                <button onclick="clearCurrentSelection()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition">
+                  Limpiar
+                </button>
+              </div>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 my-4">
+              <div class="sm:col-span-5 relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                <input id="ticketSearchInput" type="text" oninput="renderTicketGrid()" placeholder="Buscar número (ej. 07, 123)..."
+                  class="w-full bg-black/45 border border-white/15 focus:border-amber-400 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-gray-500 outline-none" />
+              </div>
+
+              <div class="sm:col-span-7 flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                <button onclick="setTicketFilter('all')" id="filter-all" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-black">Todos</button>
+                <button onclick="setTicketFilter('available')" id="filter-available" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10">Disponibles</button>
+                <button onclick="setTicketFilter('reserved')" id="filter-reserved" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10">Reservados</button>
+                <button onclick="setTicketFilter('sold')" id="filter-sold" class="filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10">Ocupados</button>
+              </div>
+            </div>
+
+            <!-- 4-Digit Range Pagination (Only visible in 4-digit mode) -->
+            <div id="fourDigitRangeBar" class="hidden mb-4 p-3 rounded-xl bg-black/40 border border-white/10">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-semibold text-amber-300"><i class="fa-solid fa-layer-group mr-1"></i> Bloques de 4 Dígitos (0000 - 9999):</span>
+                <span id="rangeLabel" class="text-xs text-gray-400">Mostrando 0000 - 0499</span>
+              </div>
+              <div id="rangeButtonsContainer" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-4 text-xs text-gray-300 mb-3 bg-black/30 px-3 py-2 rounded-xl border border-white/5">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-white/10 border border-white/25 inline-block"></span> Disponible</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Tu Selección</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-600/40 border border-amber-400/60 inline-block"></span> Reservado (9m)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-950/80 border border-rose-700/50 inline-block"></span> Ocupado</span>
+            </div>
+
+            <!-- Numbers Grid -->
+            <div id="ticketsGrid" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-[440px] overflow-y-auto pr-1 p-1">
+              <!-- Dynamically rendered -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Selection Summary & Top Buyers -->
+        <div class="lg:col-span-4 space-y-6">
+          <!-- Selected Cart Box -->
+          <div class="bg-theme-card rounded-2xl p-5 sm:p-6 border border-amber-500/30 shadow-xl space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-theme-primary"></i>
+                <span>Tu Selección</span>
+              </h3>
+              <span id="selectedCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">0 boletos</span>
+            </div>
+
+            <!-- Active 9-Minute Countdown Banner -->
+            <div id="activeReservationTimerBox" class="hidden p-3.5 rounded-xl bg-amber-500/15 border border-amber-400/50 animate-pulse-glow">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-amber-200 flex items-center gap-1.5">
+                  <i class="fa-solid fa-hourglass-half text-theme-primary"></i> Reserva Activa
+                </span>
+                <span id="reservationCountdownText" class="font-mono font-extrabold text-base text-amber-300">09:00</span>
+              </div>
+              <p class="text-[11px] text-amber-100/80 mt-1">Tus números están bloqueados temporalmente. Completa tu pago antes de que expire el tiempo.</p>
+            </div>
+
+            <!-- Selected Numbers Pills -->
+            <div id="selectedNumbersPills" class="min-h-[56px] max-h-36 overflow-y-auto flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-black/40 border border-white/5">
+              <span class="text-xs text-gray-500 italic">Aún no has seleccionado números...</span>
+            </div>
+
+            <!-- Totals -->
+            <div class="space-y-2 pt-2 border-t border-white/10 text-sm">
+              <div class="flex justify-between text-gray-400">
+                <span>Cantidad:</span>
+                <strong id="summaryQty" class="text-white">0</strong>
+              </div>
+              <div id="summaryUsdRow" class="flex justify-between text-gray-300">
+                <span>Total en Dólares:</span>
+                <strong id="summaryTotalUsd" class="text-theme-primary text-base">$0.00 USD</strong>
+              </div>
+              <div id="summaryBsRow" class="flex justify-between text-gray-300">
+                <span>Total en Bolívares:</span>
+                <strong id="summaryTotalBs" class="text-white font-bold">Bs. 0.00</strong>
+              </div>
+            </div>
+
+            <button id="btnProceedCheckout" onclick="startReservationAndOpenCheckout()" disabled
+              class="w-full py-3.5 px-4 rounded-xl btn-gold text-sm sm:text-base font-extrabold disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Reservar (9 min) y Continuar</span>
+            </button>
+          </div>
+
+          <!-- Top Buyers Leaderboard -->
+          <div id="topBuyersCard" class="bg-theme-card rounded-2xl p-5 sm:p-6 border border-white/10 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-theme-primary"></i>
+                <span>Top de Compradores</span>
+              </h4>
+              <span class="text-[11px] text-gray-400">Ranking VIP</span>
+            </div>
+            <div id="topBuyersList" class="space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== CHECKOUT / PAYMENT MODAL ==================== -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-theme-card border border-amber-500/35 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-black/50 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-shield-check text-theme-primary"></i>
+            <span id="checkoutModalTitle">Confirmar Participación y Pago</span>
+          </h3>
+          <p class="text-xs text-amber-300 flex items-center gap-1.5 mt-0.5">
+            <i class="fa-solid fa-clock"></i> Tiempo restante de reserva: <strong id="modalCountdownText" class="font-mono text-sm">09:00</strong>
+          </p>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 text-gray-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <form id="checkoutForm" onsubmit="submitParticipationOrder(event)" class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Reserved Tickets Summary -->
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span id="modalReservedLabel" class="text-[11px] uppercase tracking-wider text-amber-200 block">Boletos Reservados:</span>
+            <div id="modalReservedNumbers" class="font-mono font-bold text-sm text-white mt-0.5"></div>
+          </div>
+          <div id="modalAmountDisplay" class="text-right">
+            <div id="modalTotalUsd" class="font-extrabold text-theme-primary text-base">$0.00</div>
+            <div id="modalTotalBs" class="text-xs text-gray-200 font-semibold">Bs. 0.00</div>
+          </div>
+        </div>
+
+        <!-- Participant Details -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">1. Datos del Participante</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Nombre y Apellido *</label>
+              <input type="text" id="buyerName" required placeholder="Ej. María González"
+                class="w-full bg-black/45 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Cédula / Documento ID *</label>
+              <input type="text" id="buyerIdDoc" required placeholder="Ej. V-24.123.456"
+                class="w-full bg-black/45 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Teléfono WhatsApp *</label>
+              <input type="tel" id="buyerPhone" required placeholder="Ej. 0412-1234567"
+                class="w-full bg-black/45 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Asesor / Vendedor Referido</label>
+              <select id="buyerVendorSelect" class="w-full bg-black/60 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+                <option value="">Compra Directa (Sin asesor)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Gateways Section (Hidden automatically if Free Dynamic Mode is ON) -->
+        <div id="paidGatewaySection" class="space-y-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400">2. Método de Pago</h4>
+          <div id="paymentMethodsTabs" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Rendered dynamically based on enabled gateways -->
+          </div>
+
+          <!-- Selected Gateway Account Details -->
+          <div id="selectedGatewayDetailsBox" class="p-4 rounded-xl bg-black/55 border border-amber-500/25 space-y-2 text-sm">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Reference & Proof of Payment Upload -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Número de Referencia / Confirmación *</label>
+              <input type="text" id="paymentReference" placeholder="Últimos 6 dígitos o ID"
+                class="w-full bg-black/45 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Subir Comprobante (Captura de pantalla) *</label>
+              <label class="flex items-center justify-center gap-2 w-full bg-amber-500/15 hover:bg-amber-500/25 border border-dashed border-amber-400/50 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-amber-200 cursor-pointer transition">
+                <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+                <span id="receiptFileNameLabel">Seleccionar desde galería</span>
+                <input type="file" id="paymentReceiptInput" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Receipt Image Preview -->
+          <div id="receiptPreviewWrapper" class="hidden">
+            <span class="text-xs text-gray-400 block mb-1">Vista previa del comprobante:</span>
+            <img id="receiptPreviewImg" src="" alt="Comprobante" class="max-h-40 rounded-xl border border-white/15 object-contain bg-black/40 p-1" />
+          </div>
+        </div>
+
+        <!-- Free Dynamic Notice (Shown ONLY when Free Dynamic Mode is ON) -->
+        <div id="freeDynamicCheckoutNotice" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-sm flex items-start gap-3">
+          <i class="fa-solid fa-gift text-xl text-emerald-400 mt-0.5"></i>
+          <div>
+            <strong class="block font-bold">¡Esta es una Dinámica Gratuita!</strong>
+            <p class="text-xs text-emerald-100/85 mt-0.5">No requiere pago ni comprobante bancario. Completa tus datos arriba y registra tu participación de inmediato.</p>
+          </div>
+        </div>
+
+        <!-- Submit Actions -->
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-white/10">
+          <button type="button" onclick="cancelReservationManually()" class="px-4 py-3 rounded-xl text-xs font-semibold bg-white/5 hover:bg-rose-500/20 text-gray-300 hover:text-rose-200 border border-white/10 transition">
+            Liberar Números
+          </button>
+          <button type="submit" class="flex-1 py-3 px-5 rounded-xl btn-gold text-sm font-bold flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span id="submitOrderBtnLabel">Enviar Comprobante y Confirmar</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PASSWORD MODAL ==================== -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-theme-card border border-amber-500/35 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-lg text-white flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-theme-primary"></i>
+          <span>Acceso Administrador</span>
+        </h3>
+        <button onclick="closeAdminLoginModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="text-xs text-gray-400 mb-4">Ingresa la clave maestra para administrar dinámicas, precios, tasas, vendedores y pagos.</p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+        <div>
+          <input type="password" id="adminPasswordInput" placeholder="Contraseña de administrador" required
+            class="w-full bg-black/50 border border-white/15 focus:border-amber-400 rounded-xl px-4 py-3 text-sm text-white outline-none" />
+          <span id="adminDemoPasswordHint" class="text-[11px] text-amber-300/75 block mt-1.5">Clave de demostración: <code class="bg-black/60 px-1.5 py-0.5 rounded">admin123</code></span>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl btn-gold text-sm font-bold">Ingresar al Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <section id="adminView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Admin Header Bar -->
+    <div class="bg-theme-card rounded-2xl p-5 border border-amber-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-theme-primary font-bold">Centro de Control Total</span>
+        <h2 class="text-2xl font-extrabold text-white">Panel de Administración — Gana con Celiannys</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="switchView('client')" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 transition">
+          <i class="fa-solid fa-eye mr-1.5"></i> Ver Tienda Pública
+        </button>
+        <button onclick="resetFactoryData()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-950/60 text-rose-200 border border-rose-500/30 hover:bg-rose-900/60 transition">
+          <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/10">
+      <button onclick="switchAdminTab('orders')" id="admTab-orders" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-black whitespace-nowrap">
+        <i class="fa-solid fa-receipt mr-1.5"></i> Boletos y Pagos <span id="pendingOrdersBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-black/80 text-amber-300 text-[10px]">0</span>
+      </button>
+      <button onclick="switchAdminTab('dynamics')" id="admTab-dynamics" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-ticket mr-1.5"></i> Dinámicas y Modalidad
+      </button>
+      <button onclick="switchAdminTab('vendors')" id="admTab-vendors" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-users-gear mr-1.5"></i> Vendedores y Comisiones
+      </button>
+      <button onclick="switchAdminTab('gateways')" id="admTab-gateways" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-wallet mr-1.5"></i> Pasarelas y Tasas
+      </button>
+      <button onclick="switchAdminTab('branding')" id="admTab-branding" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-palette mr-1.5"></i> Banner, Logo y Colores
+      </button>
+      <button onclick="switchAdminTab('results')" id="admTab-results" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-trophy mr-1.5"></i> Premiados, Top y Redes
+      </button>
+      <button onclick="switchAdminTab('security')" id="admTab-security" class="adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap">
+        <i class="fa-solid fa-key mr-1.5"></i> Seguridad
+      </button>
+    </div>
+
+    <!-- TAB 1: ORDERS & RECEIPT VERIFICATION -->
+    <div id="adminPanel-orders" class="adm-panel space-y-4">
+      <div class="bg-theme-card rounded-2xl p-5 border border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-bold text-lg text-white">Gestión de Boletos, Reservas y Comprobantes</h3>
+            <p class="text-xs text-gray-400">Verifica los comprobantes subidos, aprueba participaciones o libera boletos manualmente.</p>
+          </div>
+          <select id="adminOrderFilter" onchange="renderAdminOrders()" class="bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none">
+            <option value="all">Todos los registros</option>
+            <option value="pending">Pendientes por aprobar</option>
+            <option value="approved">Aprobados / Confirmados</option>
+            <option value="rejected">Rechazados / Liberados</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-white/10 text-gray-400 text-xs uppercase">
+                <th class="py-3 px-3">Participante</th>
+                <th class="py-3 px-3">Dinámica / Boletos</th>
+                <th class="py-3 px-3">Monto / Método</th>
+                <th class="py-3 px-3">Vendedor</th>
+                <th class="py-3 px-3">Comprobante</th>
+                <th class="py-3 px-3">Estado</th>
+                <th class="py-3 px-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminOrdersTableBody" class="divide-y divide-white/5">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: DYNAMICS & MODALITY MANAGEMENT -->
+    <div id="adminPanel-dynamics" class="adm-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Create / Edit Dynamic Form -->
+        <div class="lg:col-span-5 bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <h3 class="font-bold text-lg text-white" id="dynFormTitle">Crear / Editar Dinámica</h3>
+          <input type="hidden" id="editDynId" />
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Nombre de la Dinámica *</label>
+            <input type="text" id="formDynName" placeholder="Ej. Dinámica #1" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Descripción / Incentivo</label>
+            <textarea id="formDynDesc" rows="2" placeholder="Ej. Gran dinámica promocional con premios especiales..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Modalidad de Números</label>
+              <select id="formDynDigits" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white outline-none">
+                <option value="2">Terminales (00 - 99)</option>
+                <option value="3">Triples (000 - 999)</option>
+                <option value="4">Cuatro Dígitos (0000 - 9999)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Precio Boleto (USD $)</label>
+              <input type="number" step="0.01" min="0" id="formDynPriceUsd" value="5.00" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <!-- Ticket Assignment Mode (Manual / Random Hidden / Both) -->
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Modo de Asignación de Boletos al Cliente</label>
+            <select id="formDynSelectionMode" class="w-full bg-black/50 border border-amber-400/35 rounded-xl px-3.5 py-2.5 text-sm text-amber-200 font-semibold outline-none">
+              <option value="manual">Manual (El cliente elige sus números en cuadrícula)</option>
+              <option value="random">Totalmente al Azar (Números ocultos hasta subir comprobante)</option>
+              <option value="both">Ambos (Manual + Opción al Azar oculta hasta pagar)</option>
+            </select>
+          </div>
+
+          <!-- Free Dynamic Switch -->
+          <label class="flex items-center justify-between p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 cursor-pointer">
+            <div>
+              <span class="text-xs font-bold text-emerald-300 block">Activar Modo Dinámica Gratuita</span>
+              <span class="text-[11px] text-gray-400">Oculta pasarelas de pago y permite registro directo sin costo</span>
+            </div>
+            <input type="checkbox" id="formDynIsFree" class="w-5 h-5 accent-emerald-500" />
+          </label>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="saveDynamicConfig()" class="flex-1 py-3 rounded-xl btn-gold text-sm font-bold">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i> Guardar Dinámica
+            </button>
+            <button type="button" onclick="resetDynamicForm()" class="px-4 py-3 rounded-xl bg-white/5 text-xs text-gray-300 hover:bg-white/10">Nuevo</button>
+          </div>
+        </div>
+
+        <!-- Existing Dynamics List -->
+        <div class="lg:col-span-7 bg-theme-card rounded-2xl p-5 border border-white/10 space-y-3">
+          <h3 class="font-bold text-lg text-white">Dinámicas Registradas</h3>
+          <p class="text-xs text-gray-400">Selecciona cuál dinámica está activa como principal en la tienda.</p>
+          <div id="adminDynamicsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: VENDORS & CUSTOM REFERRAL LINKS -->
+    <div id="adminPanel-vendors" class="adm-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Add Vendor Form -->
+        <div class="lg:col-span-4 bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <h3 class="font-bold text-lg text-white">Registrar Vendedor / Asesor</h3>
+          <p class="text-xs text-gray-400">Genera enlaces personalizados vinculados a la dinámica vigente y ajusta su porcentaje de comisión cuando desees.</p>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Nombre del Vendedor *</label>
+            <input type="text" id="newVendorName" placeholder="Ej. Carlos Pérez" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Código Único (Sin espacios) *</label>
+            <input type="text" id="newVendorCode" placeholder="Ej. CARLOS" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Teléfono WhatsApp</label>
+            <input type="text" id="newVendorPhone" placeholder="Ej. 0414-0000000" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Porcentaje de Comisión (%)</label>
+            <input type="number" step="0.5" min="0" max="100" id="newVendorCommission" value="8" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          </div>
+          <button onclick="addVendor()" class="w-full py-3 rounded-xl btn-gold text-sm font-bold">
+            <i class="fa-solid fa-user-plus mr-1.5"></i> Crear Vendedor y Link
+          </button>
+        </div>
+
+        <!-- Vendors Performance & Custom Link Generator -->
+        <div class="lg:col-span-8 bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-lg text-white">Equipo de Ventas y Comisiones</h3>
+              <p class="text-xs text-gray-400">Edita el % de comisión en tiempo real, copia enlaces personalizados por dinámica y revisa ganancias en Bs. y USD.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-400">Link para:</span>
+              <select id="vendorLinkDynamicSelect" onchange="renderAdminVendors()" class="bg-black/60 border border-amber-400/40 rounded-xl px-3 py-1.5 text-xs text-amber-200 outline-none"></select>
+            </div>
+          </div>
+
+          <div id="adminVendorsList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: PAYMENT GATEWAYS & EXCHANGE RATE -->
+    <div id="adminPanel-gateways" class="adm-panel hidden space-y-6">
+      <!-- Exchange Rate & Currency Visibility -->
+      <div class="bg-theme-card rounded-2xl p-5 border border-amber-500/25">
+        <h3 class="font-bold text-lg text-white mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-coins text-theme-primary"></i>
+          <span>Tasa de Cambio y Visualización de Monedas</span>
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Tasa del Día (Bs. por cada $1 USD)</label>
+            <input type="number" step="0.01" id="cfgExchangeRate" class="w-full bg-black/50 border border-white/15 rounded-xl px-4 py-2.5 text-base font-bold text-theme-primary outline-none" />
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+            <span class="text-xs font-semibold text-gray-200">Mostrar Precios en Dólares ($)</span>
+            <input type="checkbox" id="cfgShowUsd" class="w-5 h-5 accent-amber-500" />
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+            <span class="text-xs font-semibold text-gray-200">Mostrar Precios en Bolívares (Bs.)</span>
+            <input type="checkbox" id="cfgShowBs" class="w-5 h-5 accent-amber-500" />
+          </div>
+        </div>
+        <button onclick="saveFinanceConfig()" class="mt-4 px-6 py-2.5 rounded-xl btn-gold text-xs font-bold">Guardar Tasa y Monedas</button>
+      </div>
+
+      <!-- Gateways Toggle & Account Details -->
+      <div class="bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-lg text-white">Pasarelas de Pago Disponibles</h3>
+            <p class="text-xs text-gray-400">Activa o desactiva cada pasarela y edita los datos donde los clientes enviarán sus pagos.</p>
+          </div>
+          <button onclick="saveGatewaysConfig()" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">Guardar Pasarelas</button>
+        </div>
+
+        <div id="adminGatewaysEditor" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: BRANDING, BANNER & COLOR PALETTE -->
+    <div id="adminPanel-branding" class="adm-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Banner & Logo Uploader from Gallery -->
+        <div class="bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-image text-theme-primary"></i>
+            <span>Banner Principal y Logotipo (Galería)</span>
+          </h3>
+          <p class="text-xs text-gray-400">Sube directamente desde la galería de tu teléfono o computadora la foto del banner principal y el logotipo.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Upload Logo -->
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2.5 text-center">
+              <span class="text-xs font-bold text-amber-300 block">Logotipo de Marca</span>
+              <div id="adminLogoPreview" class="w-20 h-20 mx-auto rounded-xl bg-black/60 border border-white/15 flex items-center justify-center overflow-hidden">
+                <i class="fa-solid fa-crown text-2xl text-theme-primary"></i>
+              </div>
+              <label class="block w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold cursor-pointer border border-amber-400/30">
+                <i class="fa-solid fa-upload mr-1"></i> Subir Logo
+                <input type="file" accept="image/*" onchange="uploadBrandImage(event, 'logo')" class="hidden" />
+              </label>
+              <button type="button" onclick="clearBrandImage('logo')" class="text-[11px] text-gray-400 hover:text-rose-400">Usar logo dorado por defecto</button>
+            </div>
+
+            <!-- Upload Banner -->
+            <div class="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2.5 text-center">
+              <span class="text-xs font-bold text-amber-300 block">Imagen de Portada / Banner</span>
+              <div id="adminBannerPreview" class="w-full h-20 rounded-xl bg-black/60 border border-white/15 flex items-center justify-center overflow-hidden">
+                <span class="text-[11px] text-gray-500">Fondo oscuro elegante</span>
+              </div>
+              <label class="block w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold cursor-pointer border border-amber-400/30">
+                <i class="fa-solid fa-upload mr-1"></i> Subir Banner
+                <input type="file" accept="image/*" onchange="uploadBrandImage(event, 'banner')" class="hidden" />
+              </label>
+              <button type="button" onclick="clearBrandImage('banner')" class="text-[11px] text-gray-400 hover:text-rose-400">Quitar imagen de banner</button>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Título Principal del Banner</label>
+              <input type="text" id="cfgHeroTitle" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1">Eslogan / Subtítulo del Banner</label>
+              <input type="text" id="cfgHeroSubtitle" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            </div>
+            <button onclick="saveHeroTexts()" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">Guardar Textos del Banner</button>
+          </div>
+        </div>
+
+        <!-- Custom Color Palette -->
+        <div class="bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-swatchbook text-theme-primary"></i>
+            <span>Paleta de Colores Personalizable</span>
+          </h3>
+          <p class="text-xs text-gray-400">Adapta los colores de toda la plataforma en tiempo real o elige una combinación predefinida.</p>
+
+          <!-- Quick Presets -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="applyColorPreset('#d4af37', '#9b2c56', '#0f0f12', '#18181f')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/60 border border-amber-400/40 text-amber-300">
+              Dorado & Vino (Original)
+            </button>
+            <button onclick="applyColorPreset('#10b981', '#065f46', '#0a1210', '#111f1b')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/60 border border-emerald-400/40 text-emerald-300">
+              Esmeralda VIP
+            </button>
+            <button onclick="applyColorPreset('#38bdf8', '#6366f1', '#0b0f19', '#131b2e')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/60 border border-sky-400/40 text-sky-300">
+              Zafiro Real
+            </button>
+            <button onclick="applyColorPreset('#f43f5e', '#f59e0b', '#140c10', '#21131a')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-black/60 border border-rose-400/40 text-rose-300">
+              Rubí & Ámbar
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+              <span class="text-xs text-gray-200">Color Primario (Acentos)</span>
+              <input type="color" id="pickColorPrimary" onchange="updateLivePalette()" class="w-10 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+              <span class="text-xs text-gray-200">Color Secundario</span>
+              <input type="color" id="pickColorSecondary" onchange="updateLivePalette()" class="w-10 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+              <span class="text-xs text-gray-200">Fondo General</span>
+              <input type="color" id="pickColorBg" onchange="updateLivePalette()" class="w-10 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+            <div class="p-3 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between">
+              <span class="text-xs text-gray-200">Fondo de Tarjetas</span>
+              <input type="color" id="pickColorCard" onchange="updateLivePalette()" class="w-10 h-8 rounded cursor-pointer bg-transparent border-0" />
+            </div>
+          </div>
+
+          <button onclick="savePaletteConfig()" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">Guardar Paleta de Colores</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: AWARDED NUMBERS, TOP BUYERS & SOCIAL LINKS -->
+    <div id="adminPanel-results" class="adm-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Publish Awarded Numbers -->
+        <div class="bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <h3 class="font-bold text-lg text-white">Publicar Números Premiados</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="newAwardDynamic" placeholder="Dinámica (ej. Dinámica #1)" class="bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            <input type="text" id="newAwardNumber" placeholder="Número (ej. 07 o 777)" class="bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white font-mono outline-none" />
+            <input type="text" id="newAwardPrize" placeholder="Detalle / Reconocimiento" class="bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none" />
+          </div>
+          <button onclick="addAwardedNumber()" class="px-4 py-2.5 rounded-xl btn-gold text-xs font-bold">
+            <i class="fa-solid fa-plus mr-1"></i> Agregar Número Premiado
+          </button>
+
+          <div id="adminAwardedList" class="space-y-2 pt-2"></div>
+        </div>
+
+        <!-- Social Media & Support Number -->
+        <div class="bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4">
+          <h3 class="font-bold text-lg text-white">Redes Sociales y Soporte WhatsApp</h3>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs text-gray-300 mb-1"><i class="fa-brands fa-instagram text-pink-400 mr-1"></i> Enlace de Instagram</label>
+              <input type="url" id="cfgInstagramUrl" placeholder="https://instagram.com/..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1"><i class="fa-brands fa-facebook text-blue-400 mr-1"></i> Enlace de Facebook</label>
+              <input type="url" id="cfgFacebookUrl" placeholder="https://facebook.com/..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-gray-300 mb-1"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i> Número de Soporte WhatsApp</label>
+              <input type="text" id="cfgSupportPhone" placeholder="0412 9917196" class="w-full bg-black/50 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+            </div>
+            <div class="flex items-center justify-between p-3 rounded-xl bg-black/40 border border-white/10">
+              <span class="text-xs text-gray-200">Mostrar sección "Top de Compradores" en la web</span>
+              <input type="checkbox" id="cfgShowTopBuyers" class="w-5 h-5 accent-amber-500" />
+            </div>
+            <button onclick="saveSocialConfig()" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">Guardar Redes y Configuración</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: SECURITY (CHANGE ADMIN PASSWORD) -->
+    <div id="adminPanel-security" class="adm-panel hidden space-y-6">
+      <div class="bg-theme-card rounded-2xl p-5 border border-white/10 space-y-4 max-w-xl">
+        <div>
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-key text-theme-primary"></i>
+            <span>Cambiar Clave del Panel</span>
+          </h3>
+          <p class="text-xs text-gray-400 mt-1">Define una nueva clave maestra para entrar al Panel de Administración. Usa al menos 6 caracteres.</p>
+        </div>
+        <div id="adminDefaultPasswordWarning" class="hidden p-3 rounded-xl bg-amber-950/60 border border-amber-400/40 text-xs text-amber-100">
+          <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-400"></i>
+          Aún estás usando la clave de demostración. Cámbiala para proteger tu panel.
+        </div>
+        <form onsubmit="changeAdminPassword(event)" class="space-y-3">
+          <div>
+            <label for="cfgCurrentPassword" class="block text-xs text-gray-300 mb-1">Clave actual</label>
+            <input type="password" id="cfgCurrentPassword" required autocomplete="current-password"
+              class="w-full bg-black/50 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label for="cfgNewPassword" class="block text-xs text-gray-300 mb-1">Nueva clave</label>
+            <input type="password" id="cfgNewPassword" required minlength="6" autocomplete="new-password"
+              class="w-full bg-black/50 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label for="cfgConfirmPassword" class="block text-xs text-gray-300 mb-1">Confirmar nueva clave</label>
+            <input type="password" id="cfgConfirmPassword" required minlength="6" autocomplete="new-password"
+              class="w-full bg-black/50 border border-white/15 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer select-none">
+            <input type="checkbox" onchange="togglePasswordFieldsVisibility(this.checked)" class="w-4 h-4 accent-amber-500" />
+            Mostrar claves
+          </label>
+          <button type="submit" class="px-5 py-2.5 rounded-xl btn-gold text-xs font-bold">
+            <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar Nueva Clave
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Receipt Lightbox Modal (Admin) -->
+  <div id="receiptLightboxModal" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <div class="max-w-lg w-full bg-theme-card border border-amber-500/40 rounded-2xl p-4 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center">
+        <h4 class="font-bold text-sm text-white">Comprobante de Pago Adjunto</h4>
+        <button onclick="document.getElementById('receiptLightboxModal').classList.add('hidden')" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <img id="lightboxReceiptImg" src="" alt="Comprobante ampliado" class="w-full max-h-[70vh] object-contain rounded-xl bg-black" />
+    </div>
+  </div>
+
+  <!-- ==================== OFFICIAL DIGITAL TICKET RECEIPT MODAL (REVEALS RANDOM NUMBERS) ==================== -->
+  <div id="officialTicketReceiptModal" class="hidden fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div id="digitalReceiptCard" class="max-w-md w-full bg-[#14141a] border-2 border-amber-400/60 rounded-3xl overflow-hidden shadow-2xl my-auto relative">
+      <!-- Top Decorative Header -->
+      <div class="bg-gradient-to-r from-[#261822] via-[#1c1814] to-[#261822] px-6 py-5 text-center border-b border-amber-400/30 relative">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 text-theme-primary text-xl mb-2">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <h3 class="font-brand font-bold text-lg tracking-wider gold-gradient-text" id="recBrandTitle">GANA CON CELIANNYS</h3>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-amber-200/80">Comprobante Oficial de Participación</p>
+        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+          <i class="fa-solid fa-circle-check"></i> Comprobante Registrado
+        </div>
+      </div>
+
+      <!-- Receipt Details Body -->
+      <div class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm">
+        <div class="flex justify-between items-center pb-3 border-b border-dashed border-white/15">
+          <div>
+            <span class="text-[11px] text-gray-400 block">Folio de Operación</span>
+            <strong id="recOrderId" class="font-mono text-white text-sm">#ORD-0000</strong>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] text-gray-400 block">Fecha y Hora</span>
+            <strong id="recDate" class="text-gray-200 text-xs"></strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 bg-black/45 p-3.5 rounded-2xl border border-white/10">
+          <div>
+            <span class="text-[11px] text-gray-400 block">Participante</span>
+            <strong id="recBuyerName" class="text-white block truncate"></strong>
+            <span id="recBuyerDoc" class="text-[11px] text-gray-400"></span>
+          </div>
+          <div class="text-right">
+            <span class="text-[11px] text-gray-400 block">Dinámica</span>
+            <strong id="recDynamicName" class="text-amber-300 block"></strong>
+            <span id="recVendorInfo" class="text-[11px] text-gray-400"></span>
+          </div>
+        </div>
+
+        <!-- REVEALED ASSIGNED NUMBERS BOX -->
+        <div class="p-4 rounded-2xl bg-gradient-to-b from-amber-500/15 to-rose-900/20 border border-amber-400/45 text-center space-y-2.5">
+          <span id="recNumbersHeading" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-sparkles"></i> Tus Números Asignados
+          </span>
+          <div id="recRevealedNumbersGrid" class="flex flex-wrap justify-center gap-2 pt-1 max-h-40 overflow-y-auto">
+            <!-- Revealed ticket numbers appear here -->
+          </div>
+          <p class="text-[11px] text-gray-300 pt-1">
+            Guarda una captura de este comprobante oficial como respaldo de tus boletos.
+          </p>
+        </div>
+
+        <!-- Payment Summary -->
+        <div class="flex items-center justify-between p-3 rounded-xl bg-black/50 border border-white/10 text-xs">
+          <div>
+            <span class="text-gray-400 block">Método / Referencia</span>
+            <strong id="recMethodRef" class="text-gray-200"></strong>
+          </div>
+          <div class="text-right">
+            <span class="text-gray-400 block">Total Reportado</span>
+            <strong id="recTotalPaid" class="text-theme-primary text-sm font-extrabold"></strong>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-2 pt-2">
+          <button type="button" onclick="copyDigitalReceiptSummary()" class="flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center justify-center gap-1.5 border border-white/15">
+            <i class="fa-regular fa-copy"></i> Copiar Comprobante
+          </button>
+          <button type="button" onclick="closeOfficialReceiptModal()" class="flex-1 py-2.5 px-4 rounded-xl btn-gold text-xs font-bold">
+            Listo, Entendido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-white/10 bg-black/50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <span class="font-brand font-bold text-base gold-gradient-text">GANA CON CELIANNYS</span>
+        <p class="text-xs text-gray-400 mt-0.5">Un boleto mil posibilidades — Plataforma de dinámicas promocionales.</p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a id="footerInstagramLink" href="https://instagram.com" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-pink-500/20 border border-white/10 flex items-center justify-center text-gray-200 hover:text-pink-400 transition" title="Instagram">
+          <i class="fa-brands fa-instagram text-lg"></i>
+        </a>
+        <a id="footerFacebookLink" href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-blue-500/20 border border-white/10 flex items-center justify-center text-gray-200 hover:text-blue-400 transition" title="Facebook">
+          <i class="fa-brands fa-facebook-f text-lg"></i>
+        </a>
+        <a id="footerWhatsappLink" href="https://wa.me/584129917196" target="_blank" class="px-4 h-10 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 flex items-center gap-2 text-emerald-300 text-xs font-bold transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span id="footerSupportText">Soporte: 0412 9917196</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Support Button -->
+  <a id="floatingWhatsappBtn" href="https://wa.me/584129917196" target="_blank"
+    class="fixed bottom-5 right-5 z-40 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-105"
+    title="Soporte WhatsApp 0412 9917196">
+    <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+  </a>
+
+  <script>
+    /* ==========================================================================
+       STATE MANAGEMENT & DEFAULT CONFIGURATION (GANA CON CELIANNYS)
+       ========================================================================== */
+    const STORAGE_KEY = 'gana_con_celiannys_v1';
+    const RESERVATION_DURATION_MS = 9 * 60 * 1000; // 9 minutes exact
+
+    const defaultState = {
+      adminPassword: 'admin123',
+      branding: {
+        heroTitle: 'GANA CON CELIANNYS',
+        heroSubtitle: 'Un boleto mil posibilidades — Selecciona tus números favoritos, asegura tu participación y disfruta de grandes beneficios.',
+        logoBase64: '',
+        bannerBase64: '',
+        colors: {
+          primary: '#d4af37',
+          secondary: '#9b2c56',
+          bg: '#0f0f12',
+          card: '#18181f'
+        }
+      },
+      finance: {
+        exchangeRate: 48.50,
+        showUsd: true,
+        showBs: true
+      },
+      socials: {
+        instagram: 'https://instagram.com',
+        facebook: 'https://facebook.com',
+        supportPhone: '0412 9917196',
+        showTopBuyers: true
+      },
+      gateways: {
+        pagoMovil: {
+          id: 'pagoMovil',
+          name: 'Pago Móvil',
+          icon: 'fa-mobile-screen-button',
+          enabled: true,
+          details: 'Banco: Banesco (0134)\nTeléfono: 0412-9917196\nCédula: V-25.489.120'
+        },
+        transferencia: {
+          id: 'transferencia',
+          name: 'Transferencia',
+          icon: 'fa-building-columns',
+          enabled: true,
+          details: 'Banco: Banesco\nCuenta Corriente: 0134-0000-00-0000000000\nTitular: Celiannys Administradora'
+        },
+        zelle: {
+          id: 'zelle',
+          name: 'Zelle',
+          icon: 'fa-dollar-sign',
+          enabled: true,
+          details: 'Correo Zelle: pagos@ganaconceliannys.com\nTitular: Celiannys G.'
+        },
+        binance: {
+          id: 'binance',
+          name: 'Binance Pay',
+          icon: 'fa-coins',
+          enabled: true,
+          details: 'Binance ID / Pay: 284910482\nCorreo: binance@ganaconceliannys.com\nRed: USDT (BEP20 / TRC20)'
+        },
+        zinli: {
+          id: 'zinli',
+          name: 'Zinli',
+          icon: 'fa-credit-card',
+          enabled: true,
+          details: 'Correo Zinli: zinli@ganaconceliannys.com\nTitular: Celiannys G.'
+        }
+      },
+      activeDynamicId: 'dyn-1',
+      dynamics: [
+        {
+          id: 'dyn-1',
+          name: 'Dinámica #1',
+          description: 'Participa en nuestra Dinámica #1. Selecciona tus boletos o participa al azar y confirma tu pago en minutos.',
+          digits: 2, // 2 = Terminales (00-99), 3 = Triples (000-999), 4 = Cuatro Dígitos (0000-9999)
+          priceUsd: 5.00,
+          isFree: false,
+          selectionMode: 'both' // 'manual' | 'random' | 'both'
+        },
+        {
+          id: 'dyn-2',
+          name: 'Dinámica #2 Triples Sorpresa',
+          description: 'Edición especial de triples (000 al 999) 100% al azar: tus números se revelan al subir tu comprobante.',
+          digits: 3,
+          priceUsd: 3.00,
+          isFree: false,
+          selectionMode: 'random'
+        }
+      ],
+      vendors: [
+        {
+          id: 'v-1',
+          name: 'Carlos Mendoza',
+          code: 'CARLOS',
+          phone: '0414-5551234',
+          commissionPct: 8
+        },
+        {
+          id: 'v-2',
+          name: 'Valeria Rojas',
+          code: 'VALERIA',
+          phone: '0424-8889900',
+          commissionPct: 10
+        }
+      ],
+      awardedNumbers: [
+        { id: 'aw-1', dynamicName: 'Dinámica Apertura', number: '07', prize: 'Premio Principal Especial' },
+        { id: 'aw-2', dynamicName: 'Dinámica Express', number: '24', prize: 'Bono Fidelidad' }
+      ],
+      orders: [
+        {
+          id: 'ord-101',
+          dynamicId: 'dyn-1',
+          numbers: ['07', '14', '21', '77'],
+          buyerName: 'Alejandro Torres',
+          buyerIdDoc: 'V-19.450.210',
+          buyerPhone: '0412-3344556',
+          vendorCode: 'CARLOS',
+          gatewayName: 'Pago Móvil',
+          reference: '849201',
+          receiptImg: '',
+          totalUsd: 20.00,
+          totalBs: 970.00,
+          status: 'approved', // 'approved' | 'pending' | 'rejected'
+          createdAt: Date.now() - 86400000
+        },
+        {
+          id: 'ord-102',
+          dynamicId: 'dyn-1',
+          numbers: ['10', '20', '30'],
+          buyerName: 'Sofía Martínez',
+          buyerIdDoc: 'V-26.112.908',
+          buyerPhone: '0424-7711223',
+          vendorCode: 'VALERIA',
+          gatewayName: 'Zelle',
+          reference: 'ZL-99381',
+          receiptImg: '',
+          totalUsd: 15.00,
+          totalBs: 727.50,
+          status: 'approved',
+          createdAt: Date.now() - 43200000
+        }
+      ],
+      // Active temporary reservations: { id, dynamicId, numbers: [], expiresAt: timestamp, sessionOwner: string }
+      reservations: []
+    };
+
+    let appState = loadState();
+    let currentSessionId = sessionStorage.getItem('celiannys_session') || ('sess_' + Math.random().toString(36).substring(2, 10));
+    sessionStorage.setItem('celiannys_session', currentSessionId);
+
+    let selectedTickets = [];
+    let randomTicketQuantity = 1;
+    let clientActiveSubMode = 'manual'; // Used when dyn.selectionMode === 'both'
+    let currentTicketFilter = 'all';
+    let currentFourDigitPage = 0; // Each page = 500 numbers (0..19)
+    let selectedGatewayId = null;
+    let uploadedReceiptBase64 = '';
+    let isAdminAuthenticated = false;
+    let lastCompletedOrder = null;
+
+    /* ==========================================================================
+       STORAGE & URL REFERRAL PARSING
+       ========================================================================== */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Aviso: Espacio de almacenamiento lleno. Usa imágenes más ligeras.', 'warning');
+      }
+    }
+
+    function handleUrlParameters() {
+      const params = new URLSearchParams(window.location.search);
+      const refCode = params.get('ref');
+      const dynParam = params.get('dinamica');
+
+      if (dynParam) {
+        const foundDyn = appState.dynamics.find(d =>
+          d.id.toLowerCase() === dynParam.toLowerCase() ||
+          d.name.toLowerCase().replace(/\s+/g, '-') === dynParam.toLowerCase()
+        );
+        if (foundDyn) {
+          appState.activeDynamicId = foundDyn.id;
+          saveState();
+        }
+      }
+
+      if (refCode) {
+        const vendor = appState.vendors.find(v => v.code.toUpperCase() === refCode.toUpperCase());
+        if (vendor) {
+          sessionStorage.setItem('celiannys_ref_vendor', vendor.code);
+          const pill = document.getElementById('activeReferralPill');
+          const nameEl = document.getElementById('activeReferralName');
+          if (pill && nameEl) {
+            nameEl.textContent = vendor.name;
+            pill.classList.remove('hidden');
+          }
+        }
+      }
+    }
+
+    /* ==========================================================================
+       9-MINUTE AUTOMATIC RESERVATION EXPIRATION ENGINE
+       ========================================================================== */
+    function cleanExpiredReservations() {
+      const now = Date.now();
+      const beforeCount = appState.reservations.length;
+      const myExpired = appState.reservations.find(r => r.sessionOwner === currentSessionId && r.expiresAt <= now);
+
+      appState.reservations = appState.reservations.filter(r => r.expiresAt > now);
+
+      if (myExpired) {
+        selectedTickets = [];
+        randomTicketQuantity = 1;
+        closeCheckoutModal();
+        showToast('El tiempo de 9 minutos expiró. Tus boletos reservados han sido liberados automáticamente.', 'warning');
+      }
+
+      if (appState.reservations.length !== beforeCount) {
+        saveState();
+        renderAllClientUI();
+      }
+    }
+
+    function updateCountdownTimers() {
+      cleanExpiredReservations();
+      const myRes = appState.reservations.find(r => r.sessionOwner === currentSessionId);
+      const timerBox = document.getElementById('activeReservationTimerBox');
+      const timerText = document.getElementById('reservationCountdownText');
+      const modalTimerText = document.getElementById('modalCountdownText');
+
+      if (myRes) {
+        const remainingMs = Math.max(0, myRes.expiresAt - Date.now());
+        const mins = Math.floor(remainingMs / 60000);
+        const secs = Math.floor((remainingMs % 60000) / 1000);
+        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        timerBox.classList.remove('hidden');
+        timerText.textContent = formatted;
+        if (modalTimerText) modalTimerText.textContent = formatted;
+      } else {
+        timerBox.classList.add('hidden');
+      }
+    }
+
+    setInterval(updateCountdownTimers, 1000);
+
+    /* ==========================================================================
+       BRANDING, THEME & SOCIALS RENDERING
+       ========================================================================== */
+    function applyThemeAndBranding() {
+      const { colors, heroTitle, heroSubtitle, logoBase64, bannerBase64 } = appState.branding;
+      const root = document.documentElement;
+      root.style.setProperty('--color-primary', colors.primary);
+      root.style.setProperty('--color-secondary', colors.secondary);
+      root.style.setProperty('--color-bg', colors.bg);
+      root.style.setProperty('--color-card', colors.card);
+
+      document.getElementById('headerBrandTitle').textContent = heroTitle || 'GANA CON CELIANNYS';
+      document.getElementById('heroMainTitle').textContent = heroTitle || 'GANA CON CELIANNYS';
+      document.getElementById('heroSubTitle').textContent = heroSubtitle;
+
+      // Logo rendering
+      const navLogo = document.getElementById('navLogoContainer');
+      const heroLogo = document.getElementById('heroLogoInner');
+      if (logoBase64) {
+        navLogo.innerHTML = `<img src="${logoBase64}" alt="Logo" class="w-full h-full object-cover" />`;
+        heroLogo.innerHTML = `<img src="${logoBase64}" alt="Logo" class="w-full h-full object-cover" />`;
+      }
+
+      // Banner image rendering
+      const bannerImg = document.getElementById('heroBannerImg');
+      if (bannerBase64) {
+        bannerImg.src = bannerBase64;
+        bannerImg.classList.remove('hidden');
+      } else {
+        bannerImg.classList.add('hidden');
+      }
+
+      // Socials & WhatsApp Support
+      const cleanPhone = (appState.socials.supportPhone || '0412 9917196').replace(/\D/g, '');
+      const waPhone = cleanPhone.startsWith('0') ? '58' + cleanPhone.substring(1) : cleanPhone;
+      const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent('Hola, necesito soporte en Gana con Celiannys.')}`;
+
+      document.getElementById('footerInstagramLink').href = appState.socials.instagram || '#';
+      document.getElementById('footerFacebookLink').href = appState.socials.facebook || '#';
+      document.getElementById('footerWhatsappLink').href = waUrl;
+      document.getElementById('floatingWhatsappBtn').href = waUrl;
+      document.getElementById('cardSupportWhatsapp').href = waUrl;
+      document.getElementById('footerSupportText').textContent = `Soporte: ${appState.socials.supportPhone}`;
+    }
+
+    /* ==========================================================================
+       CLIENT UI RENDERING
+       ========================================================================== */
+    function getActiveDynamic() {
+      return appState.dynamics.find(d => d.id === appState.activeDynamicId) || appState.dynamics[0];
+    }
+
+    function formatCurrencyDisplay(usdAmount) {
+      const { exchangeRate, showUsd, showBs } = appState.finance;
+      const bsAmount = usdAmount * exchangeRate;
+      return {
+        usdText: `$${usdAmount.toFixed(2)} USD`,
+        bsText: `Bs. ${bsAmount.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+        showUsd,
+        showBs
+      };
+    }
+
+    function getTicketStatusMap(dynamicId) {
+      const map = {};
+      // Approved or pending orders block the numbers
+      appState.orders.forEach(ord => {
+        if (ord.dynamicId === dynamicId && (ord.status === 'approved' || ord.status === 'pending')) {
+          ord.numbers.forEach(num => {
+            map[num] = ord.status === 'approved' ? 'sold' : 'reserved';
+          });
+        }
+      });
+
+      // Active 9-min reservations
+      const now = Date.now();
+      appState.reservations.forEach(res => {
+        if (res.dynamicId === dynamicId && res.expiresAt > now) {
+          res.numbers.forEach(num => {
+            if (!map[num]) {
+              map[num] = res.sessionOwner === currentSessionId ? 'my_reserved' : 'reserved';
+            }
+          });
+        }
+      });
+
+      return map;
+    }
+
+    function renderAllClientUI() {
+      applyThemeAndBranding();
+      const dyn = getActiveDynamic();
+      if (!dyn) return;
+
+      // Render Dynamic Switcher Tabs
+      const tabsEl = document.getElementById('publicDynamicTabs');
+      tabsEl.innerHTML = appState.dynamics.map(d => {
+        const active = d.id === dyn.id;
+        return `<button onclick="selectPublicDynamic('${d.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+          active ? 'btn-gold' : 'bg-white/10 hover:bg-white/15 text-gray-200 border border-white/15'
+        }">${d.name}</button>`;
+      }).join('');
+
+      // Dynamic Info
+      document.getElementById('dynTitle').textContent = dyn.name;
+      document.getElementById('dynDescription').textContent = dyn.description;
+
+      const modeLabels = {
+        2: 'Terminales (00 - 99)',
+        3: 'Triples (000 - 999)',
+        4: 'Cuatro Dígitos (0000 - 9999)'
+      };
+      const assignLabels = {
+        manual: ' • Selección Manual',
+        random: ' • 100% Al Azar (Ocultos hasta pagar)',
+        both: ' • Manual o Al Azar'
+      };
+      const selMode = dyn.selectionMode || 'manual';
+      document.getElementById('dynModeBadge').textContent = (modeLabels[dyn.digits] || 'Terminales') + (assignLabels[selMode] || '');
+
+      const freeBadge = document.getElementById('dynFreeBadge');
+      const priceContainer = document.getElementById('dynPriceContainer');
+
+      if (dyn.isFree) {
+        freeBadge.classList.remove('hidden');
+        priceContainer.innerHTML = `
+          <span class="text-[11px] uppercase tracking-wider text-emerald-300 block">Participación</span>
+          <div class="text-xl font-extrabold text-emerald-400">GRATUITA</div>
+          <div class="text-[11px] text-gray-300">Sin costo de boleto</div>
+        `;
+      } else {
+        freeBadge.classList.add('hidden');
+        const fmt = formatCurrencyDisplay(dyn.priceUsd);
+        priceContainer.innerHTML = `
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Valor por Boleto</span>
+          ${fmt.showUsd ? `<div class="text-xl sm:text-2xl font-extrabold text-theme-primary">${fmt.usdText}</div>` : ''}
+          ${fmt.showBs ? `<div class="text-sm font-semibold text-gray-200">${fmt.bsText}</div>` : ''}
+          ${fmt.showUsd && fmt.showBs ? `<div class="text-[10px] text-gray-400 mt-0.5">Tasa: Bs. ${appState.finance.exchangeRate.toFixed(2)} / $</div>` : ''}
+        `;
+      }
+
+      // Stats & Progress
+      const totalNumbers = Math.pow(10, dyn.digits);
+      const statusMap = getTicketStatusMap(dyn.id);
+      let soldCount = 0;
+      let reservedCount = 0;
+
+      Object.values(statusMap).forEach(st => {
+        if (st === 'sold') soldCount++;
+        else reservedCount++;
+      });
+
+      const availableCount = totalNumbers - soldCount - reservedCount;
+      const pctOccupied = Math.min(100, Math.round(((soldCount + reservedCount) / totalNumbers) * 100));
+
+      document.getElementById('statAvailable').textContent = availableCount.toLocaleString();
+      document.getElementById('statReserved').textContent = reservedCount.toLocaleString();
+      document.getElementById('statSold').textContent = soldCount.toLocaleString();
+      document.getElementById('dynProgressText').textContent = `${pctOccupied}% ocupado`;
+      document.getElementById('dynProgressBar').style.width = `${pctOccupied}%`;
+
+      // Sync local selectedTickets if user already has an active 9-min reservation
+      const myRes = appState.reservations.find(r => r.sessionOwner === currentSessionId && r.dynamicId === dyn.id);
+      if (myRes) {
+        selectedTickets = [...myRes.numbers];
+        if (myRes.isBlindRandom) {
+          randomTicketQuantity = myRes.numbers.length;
+        }
+      }
+
+      configureTicketSelectorModeUI(dyn);
+      renderFourDigitRangeSelector(dyn);
+      renderTicketGrid();
+      renderSelectionSidebar();
+      renderAwardedNumbers();
+      renderTopBuyers();
+    }
+
+    function isCurrentlyInBlindRandomMode(dyn = getActiveDynamic()) {
+      const mode = dyn.selectionMode || 'manual';
+      if (mode === 'random') return true;
+      if (mode === 'manual') return false;
+      return clientActiveSubMode === 'random';
+    }
+
+    function configureTicketSelectorModeUI(dyn) {
+      const mode = dyn.selectionMode || 'manual';
+      const hybridBar = document.getElementById('hybridModeToggleBar');
+      const randomPanel = document.getElementById('blindRandomSelectorPanel');
+      const manualPanel = document.getElementById('manualGridSelectorPanel');
+
+      if (mode === 'both') {
+        hybridBar.classList.remove('hidden');
+        const isRand = clientActiveSubMode === 'random';
+        document.getElementById('btnChooseManualTab').className = !isRand
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-400 text-black'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-gray-300 hover:bg-white/10';
+        document.getElementById('btnChooseRandomTab').className = isRand
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-400 text-black'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-gray-300 hover:bg-white/10';
+      } else {
+        hybridBar.classList.add('hidden');
+      }
+
+      const showRandom = isCurrentlyInBlindRandomMode(dyn);
+      randomPanel.classList.toggle('hidden', !showRandom);
+      manualPanel.classList.toggle('hidden', showRandom);
+
+      if (showRandom) {
+        renderBlindRandomPanel(dyn);
+      }
+    }
+
+    function setClientActiveSubMode(subMode) {
+      // Clear any unconfirmed reservation when switching between manual and blind random
+      appState.reservations = appState.reservations.filter(r => r.sessionOwner !== currentSessionId);
+      selectedTickets = [];
+      randomTicketQuantity = 1;
+      clientActiveSubMode = subMode;
+      saveState();
+      renderAllClientUI();
+    }
+
+    function getAvailableNumbersPool(dyn) {
+      const total = Math.pow(10, dyn.digits);
+      const statusMap = getTicketStatusMap(dyn.id);
+      const pool = [];
+      for (let i = 0; i < total; i++) {
+        const numStr = String(i).padStart(dyn.digits, '0');
+        if (!statusMap[numStr]) {
+          pool.push(numStr);
+        }
+      }
+      return pool;
+    }
+
+    function pickRandomSubsetFromPool(pool, count) {
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count).sort();
+    }
+
+    function adjustRandomTicketQty(delta) {
+      setRandomTicketQty(randomTicketQuantity + delta);
+    }
+
+    function setRandomTicketQty(val) {
+      const dyn = getActiveDynamic();
+      const availablePool = getAvailableNumbersPool(dyn);
+      const maxAllowed = availablePool.length;
+
+      if (maxAllowed === 0) {
+        randomTicketQuantity = 0;
+        showToast('No quedan boletos disponibles en esta dinámica.', 'warning');
+        renderSelectionSidebar();
+        return;
+      }
+
+      let qty = parseInt(val, 10);
+      if (isNaN(qty) || qty < 1) qty = 1;
+      if (qty > maxAllowed) {
+        qty = maxAllowed;
+        showToast(`Solo quedan ${maxAllowed} boletos disponibles.`, 'info');
+      }
+      randomTicketQuantity = qty;
+
+      // Sync active 9-min reservation if user already locked one
+      const myRes = appState.reservations.find(r => r.sessionOwner === currentSessionId && r.dynamicId === dyn.id);
+      if (myRes) {
+        const updatedNumbers = pickRandomSubsetFromPool(availablePool, qty);
+        myRes.numbers = updatedNumbers;
+        myRes.isBlindRandom = true;
+        selectedTickets = updatedNumbers;
+        saveState();
+      }
+
+      renderBlindRandomPanel(dyn);
+      renderSelectionSidebar();
+    }
+
+    function renderBlindRandomPanel(dyn) {
+      const inputEl = document.getElementById('randomQtyInput');
+      if (inputEl) inputEl.value = randomTicketQuantity;
+
+      const badgesContainer = document.getElementById('blindMysteryBadges');
+      const displayCount = Math.min(randomTicketQuantity, 30);
+      const mask = '?'.repeat(dyn.digits);
+      let html = '';
+
+      for (let i = 0; i < displayCount; i++) {
+        html += `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 font-mono text-xs font-bold">
+            <i class="fa-solid fa-lock text-[10px] text-amber-400"></i> #${mask}
+          </span>
+        `;
+      }
+      if (randomTicketQuantity > 30) {
+        html += `<span class="inline-flex items-center px-3 py-1.5 rounded-xl bg-white/10 text-gray-200 text-xs font-bold">+${randomTicketQuantity - 30} boletos ocultos más</span>`;
+      }
+      badgesContainer.innerHTML = html || `<span class="text-xs text-gray-500">Selecciona al menos 1 boleto</span>`;
+    }
+
+    function selectPublicDynamic(dynId) {
+      appState.activeDynamicId = dynId;
+      selectedTickets = [];
+      randomTicketQuantity = 1;
+      clientActiveSubMode = 'manual';
+      currentFourDigitPage = 0;
+      saveState();
+      renderAllClientUI();
+    }
+
+    function renderFourDigitRangeSelector(dyn) {
+      const rangeBar = document.getElementById('fourDigitRangeBar');
+      const container = document.getElementById('rangeButtonsContainer');
+      if (dyn.digits !== 4) {
+        rangeBar.classList.add('hidden');
+        return;
+      }
+      rangeBar.classList.remove('hidden');
+      const totalPages = 20; // 20 blocks of 500 = 10,000
+      let html = '';
+      for (let p = 0; p < totalPages; p++) {
+        const start = String(p * 500).padStart(4, '0');
+        const end = String((p + 1) * 500 - 1).padStart(4, '0');
+        const active = p === currentFourDigitPage;
+        html += `<button onclick="setFourDigitPage(${p})" class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold transition ${
+          active ? 'bg-amber-400 text-black' : 'bg-white/5 text-gray-300 hover:bg-white/15'
+        }">${start}-${end}</button>`;
+      }
+      container.innerHTML = html;
+      const curStart = String(currentFourDigitPage * 500).padStart(4, '0');
+      const curEnd = String((currentFourDigitPage + 1) * 500 - 1).padStart(4, '0');
+      document.getElementById('rangeLabel').textContent = `Bloque ${curStart} - ${curEnd}`;
+    }
+
+    function setFourDigitPage(page) {
+      currentFourDigitPage = page;
+      renderAllClientUI();
+    }
+
+    function setTicketFilter(filter) {
+      currentTicketFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.className = 'filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 text-gray-300 hover:bg-white/10';
+      });
+      const activeBtn = document.getElementById(`filter-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = 'filter-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-black';
+      }
+      renderTicketGrid();
+    }
+
+    function renderTicketGrid() {
+      const dyn = getActiveDynamic();
+      const grid = document.getElementById('ticketsGrid');
+      const searchQuery = document.getElementById('ticketSearchInput').value.trim();
+      const statusMap = getTicketStatusMap(dyn.id);
+
+      let startIdx = 0;
+      let endIdx = Math.pow(10, dyn.digits);
+
+      if (dyn.digits === 4 && !searchQuery) {
+        startIdx = currentFourDigitPage * 500;
+        endIdx = startIdx + 500;
+      }
+
+      const items = [];
+      for (let i = startIdx; i < endIdx; i++) {
+        const numStr = String(i).padStart(dyn.digits, '0');
+        if (searchQuery && !numStr.includes(searchQuery)) continue;
+
+        const st = statusMap[numStr] || 'available';
+        const isSelected = selectedTickets.includes(numStr);
+
+        if (currentTicketFilter === 'available' && (st !== 'available' && !isSelected)) continue;
+        if (currentTicketFilter === 'reserved' && st !== 'reserved' && st !== 'my_reserved') continue;
+        if (currentTicketFilter === 'sold' && st !== 'sold') continue;
+
+        let btnClass = 'bg-white/[0.06] hover:bg-white/15 text-gray-100 border-white/15';
+        let disabled = false;
+
+        if (st === 'sold') {
+          btnClass = 'bg-rose-950/60 text-rose-400/50 border-rose-800/30 line-through cursor-not-allowed';
+          disabled = true;
+        } else if (st === 'reserved') {
+          btnClass = 'bg-amber-600/25 text-amber-300/70 border-amber-500/40 cursor-not-allowed';
+          disabled = true;
+        } else if (isSelected || st === 'my_reserved') {
+          btnClass = 'bg-amber-400 text-black font-extrabold border-amber-300 shadow-lg shadow-amber-500/30 scale-[1.03]';
+        }
+
+        items.push(`
+          <button type="button" ${disabled ? 'disabled' : `onclick="toggleTicketSelection('${numStr}')"`}
+            class="ticket-btn py-2.5 px-1 rounded-xl border font-mono text-xs sm:text-sm text-center ${btnClass}">
+            ${numStr}
+          </button>
+        `);
+      }
+
+      grid.innerHTML = items.length
+        ? items.join('')
+        : `<div class="col-span-full py-10 text-center text-sm text-gray-400">No se encontraron boletos con ese criterio.</div>`;
+    }
+
+    function toggleTicketSelection(numStr) {
+      const dyn = getActiveDynamic();
+      const myRes = appState.reservations.find(r => r.sessionOwner === currentSessionId && r.dynamicId === dyn.id);
+
+      const idx = selectedTickets.indexOf(numStr);
+      if (idx > -1) {
+        selectedTickets.splice(idx, 1);
+      } else {
+        selectedTickets.push(numStr);
+        selectedTickets.sort();
+      }
+
+      // If user already holds an active 9-min reservation, keep it synced
+      if (myRes) {
+        if (selectedTickets.length === 0) {
+          appState.reservations = appState.reservations.filter(r => r.id !== myRes.id);
+        } else {
+          myRes.numbers = [...selectedTickets];
+        }
+        saveState();
+      }
+
+      renderTicketGrid();
+      renderSelectionSidebar();
+    }
+
+    function pickRandomTicket() {
+      const dyn = getActiveDynamic();
+      const total = Math.pow(10, dyn.digits);
+      const statusMap = getTicketStatusMap(dyn.id);
+      const availablePool = [];
+
+      for (let i = 0; i < total; i++) {
+        const numStr = String(i).padStart(dyn.digits, '0');
+        if (!statusMap[numStr] && !selectedTickets.includes(numStr)) {
+          availablePool.push(numStr);
+        }
+      }
+
+      if (availablePool.length === 0) {
+        showToast('No quedan boletos disponibles en esta dinámica.', 'warning');
+        return;
+      }
+
+      const chosen = availablePool[Math.floor(Math.random() * availablePool.length)];
+      if (dyn.digits === 4) {
+        currentFourDigitPage = Math.floor(parseInt(chosen, 10) / 500);
+        renderFourDigitRangeSelector(dyn);
+      }
+      toggleTicketSelection(chosen);
+      showToast(`¡Boleto #${chosen} agregado a tu selección!`, 'success');
+    }
+
+    function clearCurrentSelection() {
+      selectedTickets = [];
+      randomTicketQuantity = 1;
+      appState.reservations = appState.reservations.filter(r => r.sessionOwner !== currentSessionId);
+      saveState();
+      renderAllClientUI();
+    }
+
+    function renderSelectionSidebar() {
+      const dyn = getActiveDynamic();
+      const isBlindRandom = isCurrentlyInBlindRandomMode(dyn);
+      const qty = isBlindRandom ? randomTicketQuantity : selectedTickets.length;
+
+      document.getElementById('selectedCountBadge').textContent = `${qty} ${qty === 1 ? 'boleto' : 'boletos'}`;
+      document.getElementById('summaryQty').textContent = qty;
+
+      const pillsEl = document.getElementById('selectedNumbersPills');
+      if (qty === 0) {
+        pillsEl.innerHTML = `<span class="text-xs text-gray-500 italic">Aún no has seleccionado números...</span>`;
+      } else if (isBlindRandom) {
+        // NEVER reveal random numbers before receipt upload
+        pillsEl.innerHTML = `
+          <div class="w-full flex items-center gap-2 text-xs text-amber-200 font-semibold py-1">
+            <i class="fa-solid fa-eye-slash text-amber-400"></i>
+            <span>${qty} ${qty === 1 ? 'boleto asignado' : 'boletos asignados'} al azar (Ocultos hasta subir comprobante)</span>
+          </div>
+        `;
+      } else {
+        pillsEl.innerHTML = selectedTickets.map(n => `
+          <span onclick="toggleTicketSelection('${n}')" title="Clic para quitar"
+            class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-400 text-black font-mono font-bold text-xs hover:bg-amber-300">
+            ${n} <i class="fa-solid fa-xmark text-[10px]"></i>
+          </span>
+        `).join('');
+      }
+
+      const usdRow = document.getElementById('summaryUsdRow');
+      const bsRow = document.getElementById('summaryBsRow');
+
+      if (dyn.isFree) {
+        usdRow.classList.remove('hidden');
+        bsRow.classList.add('hidden');
+        document.getElementById('summaryTotalUsd').textContent = 'GRATIS ($0.00)';
+      } else {
+        const totalUsd = qty * dyn.priceUsd;
+        const fmt = formatCurrencyDisplay(totalUsd);
+        usdRow.classList.toggle('hidden', !fmt.showUsd);
+        bsRow.classList.toggle('hidden', !fmt.showBs);
+        document.getElementById('summaryTotalUsd').textContent = fmt.usdText;
+        document.getElementById('summaryTotalBs').textContent = fmt.bsText;
+      }
+
+      document.getElementById('btnProceedCheckout').disabled = qty === 0;
+    }
+
+    function renderAwardedNumbers() {
+      const container = document.getElementById('awardedNumbersList');
+      if (!appState.awardedNumbers.length) {
+        container.innerHTML = `<p class="text-xs text-gray-500 italic">Próximamente se publicarán los números premiados.</p>`;
+        return;
+      }
+      container.innerHTML = appState.awardedNumbers.map(item => `
+        <div class="p-3 rounded-xl bg-black/45 border border-amber-500/20 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] text-amber-300 font-semibold block">${item.dynamicName}</span>
+            <span class="text-xs text-gray-300">${item.prize}</span>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-amber-600 text-black font-mono font-extrabold text-sm shadow">
+            #${item.number}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderTopBuyers() {
+      const card = document.getElementById('topBuyersCard');
+      if (!appState.socials.showTopBuyers) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+
+      const tally = {};
+      appState.orders.forEach(ord => {
+        if (ord.status === 'approved') {
+          const key = ord.buyerName.trim();
+          tally[key] = (tally[key] || 0) + ord.numbers.length;
+        }
+      });
+
+      const ranking = Object.entries(tally)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 5);
+
+      const listEl = document.getElementById('topBuyersList');
+      if (!ranking.length) {
+        listEl.innerHTML = `<p class="text-xs text-gray-500 italic">Sé el primero en encabezar el ranking de compradores.</p>`;
+        return;
+      }
+
+      const medals = ['text-amber-400', 'text-gray-300', 'text-amber-700', 'text-gray-500', 'text-gray-500'];
+      listEl.innerHTML = ranking.map((buyer, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/40 border border-white/5">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-white/5 flex items-center justify-center text-xs font-extrabold ${medals[idx]}">
+              #${idx + 1}
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-gray-200">${buyer.name}</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300">
+            ${buyer.count} ${buyer.count === 1 ? 'boleto' : 'boletos'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       CHECKOUT MODAL & 9-MINUTE RESERVATION LOCK
+       ========================================================================== */
+    function startReservationAndOpenCheckout() {
+      const dyn = getActiveDynamic();
+      const isBlindRandom = isCurrentlyInBlindRandomMode(dyn);
+
+      if (isBlindRandom) {
+        if (randomTicketQuantity <= 0) return;
+        const availablePool = getAvailableNumbersPool(dyn);
+        if (availablePool.length < randomTicketQuantity) {
+          showToast(`Solo quedan ${availablePool.length} boletos disponibles.`, 'warning');
+          setRandomTicketQty(availablePool.length);
+          return;
+        }
+
+        // Pre-assign random numbers internally into 9-min reservation, kept strictly hidden from client UI
+        let existingRes = appState.reservations.find(r => r.sessionOwner === currentSessionId && r.dynamicId === dyn.id);
+        if (!existingRes) {
+          const secretRandomNumbers = pickRandomSubsetFromPool(availablePool, randomTicketQuantity);
+          selectedTickets = secretRandomNumbers;
+          existingRes = {
+            id: 'res_' + Date.now(),
+            dynamicId: dyn.id,
+            numbers: secretRandomNumbers,
+            isBlindRandom: true,
+            expiresAt: Date.now() + RESERVATION_DURATION_MS,
+            sessionOwner: currentSessionId
+          };
+          appState.reservations.push(existingRes);
+          showToast(`${randomTicketQuantity} boletos aleatorios reservados por 9 minutos. Sube tu comprobante para revelarlos.`, 'success');
+        } else {
+          selectedTickets = [...existingRes.numbers];
+        }
+
+        saveState();
+        renderAllClientUI();
+        openCheckoutModal();
+        return;
+      }
+
+      // Manual Mode Flow
+      if (selectedTickets.length === 0) return;
+      const statusMap = getTicketStatusMap(dyn.id);
+
+      // Verify none of the selected tickets were taken right before clicking
+      const conflict = selectedTickets.find(n => statusMap[n] === 'sold' || statusMap[n] === 'reserved');
+      if (conflict) {
+        showToast(`El boleto #${conflict} acaba de ser reservado por otra persona. Elige otro.`, 'warning');
+        selectedTickets = selectedTickets.filter(n => n !== conflict);
+        renderAllClientUI();
+        return;
+      }
+
+      // Create or maintain 9-minute reservation
+      let existingRes = appState.reservations.find(r => r.sessionOwner === currentSessionId && r.dynamicId === dyn.id);
+      if (!existingRes) {
+        existingRes = {
+          id: 'res_' + Date.now(),
+          dynamicId: dyn.id,
+          numbers: [...selectedTickets],
+          isBlindRandom: false,
+          expiresAt: Date.now() + RESERVATION_DURATION_MS,
+          sessionOwner: currentSessionId
+        };
+        appState.reservations.push(existingRes);
+        showToast('Boletos reservados por 9 minutos. Completa tu registro ahora.', 'success');
+      } else {
+        existingRes.numbers = [...selectedTickets];
+      }
+
+      saveState();
+      renderAllClientUI();
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      const dyn = getActiveDynamic();
+      const isBlindRandom = isCurrentlyInBlindRandomMode(dyn);
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+
+      const labelEl = document.getElementById('modalReservedLabel');
+      const numbersEl = document.getElementById('modalReservedNumbers');
+
+      if (isBlindRandom) {
+        labelEl.textContent = 'Boletos Reservados (Modo Sorpresa):';
+        numbersEl.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-lock mr-1"></i> ${selectedTickets.length} ${selectedTickets.length === 1 ? 'boleto al azar' : 'boletos al azar'} (Se revelarán al enviar tu comprobante)</span>`;
+      } else {
+        labelEl.textContent = 'Boletos Reservados:';
+        numbersEl.textContent = selectedTickets.join(', ');
+      }
+
+      // Totals inside modal
+      const totalUsd = selectedTickets.length * dyn.priceUsd;
+      const fmt = formatCurrencyDisplay(totalUsd);
+      const modalUsdEl = document.getElementById('modalTotalUsd');
+      const modalBsEl = document.getElementById('modalTotalBs');
+
+      if (dyn.isFree) {
+        modalUsdEl.textContent = 'GRATIS';
+        modalBsEl.textContent = 'Dinámica Promocional';
+      } else {
+        modalUsdEl.classList.toggle('hidden', !fmt.showUsd);
+        modalBsEl.classList.toggle('hidden', !fmt.showBs);
+        modalUsdEl.textContent = fmt.usdText;
+        modalBsEl.textContent = fmt.bsText;
+      }
+
+      // Populate Vendor Dropdown & auto-select URL referral if present
+      const vendorSelect = document.getElementById('buyerVendorSelect');
+      const refCode = sessionStorage.getItem('celiannys_ref_vendor') || '';
+      vendorSelect.innerHTML = `<option value="">Compra Directa (Sin asesor)</option>` +
+        appState.vendors.map(v => `<option value="${v.code}" ${v.code === refCode ? 'selected' : ''}>${v.name} (${v.code})</option>`).join('');
+
+      // Free vs Paid Checkout Toggle
+      const paidSection = document.getElementById('paidGatewaySection');
+      const freeNotice = document.getElementById('freeDynamicCheckoutNotice');
+      const submitLabel = document.getElementById('submitOrderBtnLabel');
+
+      if (dyn.isFree) {
+        paidSection.classList.add('hidden');
+        freeNotice.classList.remove('hidden');
+        submitLabel.textContent = 'Confirmar Participación Gratuita';
+      } else {
+        paidSection.classList.remove('hidden');
+        freeNotice.classList.add('hidden');
+        submitLabel.textContent = 'Enviar Comprobante y Confirmar';
+        renderCheckoutPaymentGateways();
+      }
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function cancelReservationManually() {
+      clearCurrentSelection();
+      closeCheckoutModal();
+      showToast('Reserva cancelada. Los boletos vuelven a estar disponibles.', 'info');
+    }
+
+    function renderCheckoutPaymentGateways() {
+      const enabledList = Object.values(appState.gateways).filter(g => g.enabled);
+      const tabsEl = document.getElementById('paymentMethodsTabs');
+      const detailsEl = document.getElementById('selectedGatewayDetailsBox');
+
+      if (!enabledList.length) {
+        tabsEl.innerHTML = `<p class="col-span-full text-xs text-rose-400">No hay pasarelas activas en este momento.</p>`;
+        detailsEl.innerHTML = '';
+        return;
+      }
+
+      if (!selectedGatewayId || !enabledList.some(g => g.id === selectedGatewayId)) {
+        selectedGatewayId = enabledList[0].id;
+      }
+
+      tabsEl.innerHTML = enabledList.map(gw => {
+        const active = gw.id === selectedGatewayId;
+        return `
+          <button type="button" onclick="selectCheckoutGateway('${gw.id}')"
+            class="p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+              active ? 'bg-amber-400 text-black border-amber-300' : 'bg-black/45 text-gray-300 border-white/15 hover:bg-white/10'
+            }">
+            <i class="fa-solid ${gw.icon}"></i>
+            <span>${gw.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeGw = appState.gateways[selectedGatewayId];
+      detailsEl.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-theme-primary uppercase tracking-wider">Datos para ${activeGw.name}:</span>
+          <button type="button" onclick="copyGatewayDetails()" class="text-xs text-amber-300 hover:underline flex items-center gap-1">
+            <i class="fa-regular fa-copy"></i> Copiar datos
+          </button>
+        </div>
+        <pre id="gatewayDetailsText" class="font-sans text-xs sm:text-sm text-gray-200 whitespace-pre-wrap leading-relaxed bg-black/40 p-3 rounded-lg border border-white/5">${activeGw.details}</pre>
+      `;
+    }
+
+    function selectCheckoutGateway(gwId) {
+      selectedGatewayId = gwId;
+      renderCheckoutPaymentGateways();
+    }
+
+    function copyGatewayDetails() {
+      const text = document.getElementById('gatewayDetailsText').innerText;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Datos de pago copiados al portapapeles.', 'success');
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById('receiptFileNameLabel').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedReceiptBase64 = e.target.result;
+        const preview = document.getElementById('receiptPreviewImg');
+        preview.src = uploadedReceiptBase64;
+        document.getElementById('receiptPreviewWrapper').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitParticipationOrder(event) {
+      event.preventDefault();
+      const dyn = getActiveDynamic();
+      const isBlindRandom = isCurrentlyInBlindRandomMode(dyn);
+      const buyerName = document.getElementById('buyerName').value.trim();
+      const buyerIdDoc = document.getElementById('buyerIdDoc').value.trim();
+      const buyerPhone = document.getElementById('buyerPhone').value.trim();
+      const vendorCode = document.getElementById('buyerVendorSelect').value;
+      const reference = document.getElementById('paymentReference').value.trim();
+
+      if (!dyn.isFree) {
+        if (!reference) {
+          showToast('Por favor ingresa el número de referencia del pago.', 'warning');
+          return;
+        }
+        if (!uploadedReceiptBase64) {
+          showToast('Por favor sube la captura del comprobante de pago.', 'warning');
+          return;
+        }
+      }
+
+      // Guarantee freshly assigned random numbers if none were locked yet
+      let finalAssignedNumbers = [...selectedTickets];
+      if (isBlindRandom && finalAssignedNumbers.length === 0) {
+        const pool = getAvailableNumbersPool(dyn);
+        finalAssignedNumbers = pickRandomSubsetFromPool(pool, randomTicketQuantity);
+      }
+
+      const totalUsd = dyn.isFree ? 0 : finalAssignedNumbers.length * dyn.priceUsd;
+      const totalBs = totalUsd * appState.finance.exchangeRate;
+      const gwName = dyn.isFree ? 'Dinámica Gratuita' : (appState.gateways[selectedGatewayId]?.name || 'Pago Directo');
+
+      const newOrder = {
+        id: 'ord-' + Date.now(),
+        dynamicId: dyn.id,
+        dynamicName: dyn.name,
+        numbers: finalAssignedNumbers,
+        wasRandomAssigned: isBlindRandom,
+        buyerName,
+        buyerIdDoc,
+        buyerPhone,
+        vendorCode,
+        gatewayName: gwName,
+        reference: dyn.isFree ? 'GRATIS-' + Math.floor(1000 + Math.random() * 9000) : reference,
+        receiptImg: dyn.isFree ? '' : uploadedReceiptBase64,
+        totalUsd,
+        totalBs,
+        status: 'pending',
+        createdAt: Date.now()
+      };
+
+      appState.orders.unshift(newOrder);
+      // Remove temporary reservation since order is now registered
+      appState.reservations = appState.reservations.filter(r => r.sessionOwner !== currentSessionId);
+      selectedTickets = [];
+      randomTicketQuantity = 1;
+      uploadedReceiptBase64 = '';
+      document.getElementById('checkoutForm').reset();
+      document.getElementById('receiptPreviewWrapper').classList.add('hidden');
+      document.getElementById('receiptFileNameLabel').textContent = 'Seleccionar desde galería';
+
+      saveState();
+      closeCheckoutModal();
+      renderAllClientUI();
+
+      // Reveal the official digital receipt with the assigned numbers!
+      showOfficialTicketReceiptModal(newOrder);
+      showToast('¡Comprobante registrado! Tus números han sido revelados en tu recibo oficial.', 'success');
+    }
+
+    function showOfficialTicketReceiptModal(order) {
+      lastCompletedOrder = order;
+      const modal = document.getElementById('officialTicketReceiptModal');
+      document.getElementById('recBrandTitle').textContent = appState.branding.heroTitle || 'GANA CON CELIANNYS';
+      document.getElementById('recOrderId').textContent = '#' + order.id.toUpperCase();
+
+      const dateObj = new Date(order.createdAt);
+      document.getElementById('recDate').textContent = dateObj.toLocaleDateString('es-VE') + ' ' + dateObj.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+
+      document.getElementById('recBuyerName').textContent = order.buyerName;
+      document.getElementById('recBuyerDoc').textContent = `${order.buyerIdDoc} • ${order.buyerPhone}`;
+      document.getElementById('recDynamicName').textContent = order.dynamicName || 'Dinámica Oficial';
+
+      const vendor = appState.vendors.find(v => v.code === order.vendorCode);
+      document.getElementById('recVendorInfo').textContent = vendor ? `Asesor: ${vendor.name}` : 'Compra Directa';
+
+      const headingEl = document.getElementById('recNumbersHeading');
+      headingEl.innerHTML = order.wasRandomAssigned
+        ? `<i class="fa-solid fa-wand-magic-sparkles"></i> ¡Tus Números Asignados al Azar!`
+        : `<i class="fa-solid fa-ticket"></i> Tus Boletos Confirmados`;
+
+      const gridEl = document.getElementById('recRevealedNumbersGrid');
+      gridEl.innerHTML = order.numbers.map(num => `
+        <span class="px-3.5 py-2 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 text-black font-mono font-extrabold text-base sm:text-lg shadow-lg border border-amber-200">
+          #${num}
+        </span>
+      `).join('');
+
+      document.getElementById('recMethodRef').textContent = `${order.gatewayName} (${order.reference})`;
+
+      if (order.totalUsd === 0) {
+        document.getElementById('recTotalPaid').textContent = 'GRATIS ($0.00)';
+      } else {
+        const fmt = formatCurrencyDisplay(order.totalUsd);
+        const parts = [];
+        if (fmt.showUsd) parts.push(fmt.usdText);
+        if (fmt.showBs) parts.push(fmt.bsText);
+        document.getElementById('recTotalPaid').textContent = parts.join(' / ');
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeOfficialReceiptModal() {
+      document.getElementById('officialTicketReceiptModal').classList.add('hidden');
+    }
+
+    function copyDigitalReceiptSummary() {
+      if (!lastCompletedOrder) return;
+      const ord = lastCompletedOrder;
+      const summary = [
+        `👑 *${appState.branding.heroTitle || 'GANA CON CELIANNYS'}*`,
+        `Comprobante Oficial: #${ord.id.toUpperCase()}`,
+        `Participante: ${ord.buyerName} (${ord.buyerIdDoc})`,
+        `Dinámica: ${ord.dynamicName}`,
+        `Boletos Asignados: ${ord.numbers.map(n => '#' + n).join(', ')}`,
+        `Método/Ref: ${ord.gatewayName} - ${ord.reference}`,
+        `Total: $${ord.totalUsd.toFixed(2)} USD / Bs. ${ord.totalBs.toFixed(2)}`
+      ].join('\n');
+
+      const temp = document.createElement('textarea');
+      temp.value = summary;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Resumen del comprobante y boletos copiado.', 'success');
+    }
+
+    /* ==========================================================================
+       ADMIN ACCESS & DASHBOARD CONTROLLERS
+       ========================================================================== */
+    function switchView(viewName) {
+      const clientEl = document.getElementById('clientView');
+      const adminEl = document.getElementById('adminView');
+
+      if (viewName === 'admin') {
+        clientEl.classList.add('hidden');
+        adminEl.classList.remove('hidden');
+        renderAllAdminUI();
+      } else {
+        adminEl.classList.add('hidden');
+        clientEl.classList.remove('hidden');
+        renderAllClientUI();
+      }
+    }
+
+    function openAdminAccess() {
+      if (isAdminAuthenticated) {
+        switchView('admin');
+      } else {
+        updateDemoPasswordHint();
+        document.getElementById('adminLoginModal').classList.remove('hidden');
+      }
+    }
+
+    function isUsingDefaultPassword() {
+      return appState.adminPassword === defaultState.adminPassword;
+    }
+
+    function updateDemoPasswordHint() {
+      const hint = document.getElementById('adminDemoPasswordHint');
+      if (hint) hint.classList.toggle('hidden', !isUsingDefaultPassword());
+      const warn = document.getElementById('adminDefaultPasswordWarning');
+      if (warn) warn.classList.toggle('hidden', !isUsingDefaultPassword());
+    }
+
+    function togglePasswordFieldsVisibility(show) {
+      ['cfgCurrentPassword', 'cfgNewPassword', 'cfgConfirmPassword'].forEach(id => {
+        document.getElementById(id).type = show ? 'text' : 'password';
+      });
+    }
+
+    function changeAdminPassword(e) {
+      e.preventDefault();
+      const currentEl = document.getElementById('cfgCurrentPassword');
+      const newEl = document.getElementById('cfgNewPassword');
+      const confirmEl = document.getElementById('cfgConfirmPassword');
+      const current = currentEl.value;
+      const next = newEl.value;
+      const confirmVal = confirmEl.value;
+
+      if (current !== appState.adminPassword) {
+        showToast('La clave actual no es correcta.', 'warning');
+        currentEl.focus();
+        return;
+      }
+      if (next.trim().length < 6) {
+        showToast('La nueva clave debe tener al menos 6 caracteres.', 'warning');
+        newEl.focus();
+        return;
+      }
+      if (next !== confirmVal) {
+        showToast('La nueva clave y la confirmación no coinciden.', 'warning');
+        confirmEl.focus();
+        return;
+      }
+      if (next === current) {
+        showToast('La nueva clave debe ser diferente a la actual.', 'warning');
+        newEl.focus();
+        return;
+      }
+
+      appState.adminPassword = next;
+      saveState();
+      currentEl.value = '';
+      newEl.value = '';
+      confirmEl.value = '';
+      updateDemoPasswordHint();
+      showToast('Clave del panel actualizada correctamente.', 'success');
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const val = document.getElementById('adminPasswordInput').value;
+      if (val === appState.adminPassword) {
+        isAdminAuthenticated = true;
+        document.getElementById('adminPasswordInput').value = '';
+        closeAdminLoginModal();
+        switchView('admin');
+        showToast('Bienvenido al Panel de Administración.', 'success');
+      } else {
+        showToast('Contraseña incorrecta.', 'warning');
+      }
+    }
+
+    function switchAdminTab(tabKey) {
+      document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.adm-tab-btn').forEach(b => {
+        b.className = 'adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/10 whitespace-nowrap';
+      });
+      document.getElementById(`adminPanel-${tabKey}`).classList.remove('hidden');
+      document.getElementById(`admTab-${tabKey}`).className = 'adm-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-black whitespace-nowrap';
+    }
+
+    function renderAllAdminUI() {
+      renderAdminOrders();
+      renderAdminDynamics();
+      renderAdminVendors();
+      renderAdminGateways();
+      populateBrandingAndFinanceInputs();
+      renderAdminAwarded();
+      updateDemoPasswordHint();
+    }
+
+    /* --- Admin Orders --- */
+    function renderAdminOrders() {
+      const filter = document.getElementById('adminOrderFilter').value;
+      const tbody = document.getElementById('adminOrdersTableBody');
+      const pendingCount = appState.orders.filter(o => o.status === 'pending').length;
+      document.getElementById('pendingOrdersBadge').textContent = pendingCount;
+
+      const filtered = appState.orders.filter(o => filter === 'all' || o.status === filter);
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-gray-500">No hay registros en esta categoría.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(ord => {
+        const dyn = appState.dynamics.find(d => d.id === ord.dynamicId);
+        const vendor = appState.vendors.find(v => v.code === ord.vendorCode);
+        const statusBadge = {
+          pending: `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300">Pendiente</span>`,
+          approved: `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">Aprobado</span>`,
+          rejected: `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300">Liberado</span>`
+        }[ord.status];
+
+        return `
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-3 px-3">
+              <strong class="text-white block">${ord.buyerName}</strong>
+              <span class="text-[11px] text-gray-400">${ord.buyerIdDoc} • ${ord.buyerPhone}</span>
+            </td>
+            <td class="py-3 px-3">
+              <span class="text-xs text-amber-300 font-semibold block">${dyn ? dyn.name : 'Dinámica'}</span>
+              <span class="font-mono text-xs text-white">${ord.numbers.join(', ')}</span>
+            </td>
+            <td class="py-3 px-3">
+              <strong class="text-theme-primary block">$${ord.totalUsd.toFixed(2)}</strong>
+              <span class="text-[11px] text-gray-300">Bs. ${ord.totalBs.toFixed(2)} (${ord.gatewayName})</span>
+            </td>
+            <td class="py-3 px-3 text-xs text-gray-300">
+              ${vendor ? `${vendor.name} (${vendor.commissionPct}%)` : 'Directo'}
+            </td>
+            <td class="py-3 px-3">
+              <span class="text-[11px] font-mono text-gray-300 block">Ref: ${ord.reference}</span>
+              ${ord.receiptImg
+                ? `<button onclick="viewReceiptLightbox('${ord.id}')" class="mt-1 text-[11px] text-amber-300 underline hover:text-amber-200"><i class="fa-solid fa-image mr-1"></i>Ver captura</button>`
+                : `<span class="text-[10px] text-gray-500">Sin imagen</span>`}
+            </td>
+            <td class="py-3 px-3">${statusBadge}</td>
+            <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+              ${ord.status !== 'approved' ? `<button onclick="updateOrderStatus('${ord.id}', 'approved')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 text-xs font-bold" title="Aprobar Pago"><i class="fa-solid fa-check"></i></button>` : ''}
+              ${ord.status !== 'rejected' ? `<button onclick="updateOrderStatus('${ord.id}', 'rejected')" class="px-2.5 py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 text-xs font-bold" title="Rechazar y Liberar Boletos"><i class="fa-solid fa-ban"></i></button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function viewReceiptLightbox(orderId) {
+      const ord = appState.orders.find(o => o.id === orderId);
+      if (ord && ord.receiptImg) {
+        document.getElementById('lightboxReceiptImg').src = ord.receiptImg;
+        document.getElementById('receiptLightboxModal').classList.remove('hidden');
+      }
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const ord = appState.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = newStatus;
+      saveState();
+      renderAdminOrders();
+      showToast(newStatus === 'approved' ? 'Participación aprobada y confirmada.' : 'Registro rechazado; boletos liberados.', 'success');
+    }
+
+    /* --- Admin Dynamics --- */
+    function renderAdminDynamics() {
+      const listEl = document.getElementById('adminDynamicsList');
+      const modeNames = { 2: 'Terminales (2 dígitos)', 3: 'Triples (3 dígitos)', 4: '4 Dígitos (0000-9999)' };
+      const assignNames = {
+        manual: 'Manual',
+        random: 'Al Azar (Ocultos hasta pagar)',
+        both: 'Ambos (Manual + Al Azar)'
+      };
+
+      listEl.innerHTML = appState.dynamics.map(d => {
+        const isCurrent = d.id === appState.activeDynamicId;
+        const selMode = d.selectionMode || 'manual';
+        return `
+          <div class="p-4 rounded-xl bg-black/45 border ${isCurrent ? 'border-amber-400' : 'border-white/10'} flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <strong class="text-white text-base">${d.name}</strong>
+                ${isCurrent ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-400 text-black">ACTIVA EN PORTADA</span>` : ''}
+                ${d.isFree ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">GRATUITA</span>` : ''}
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/30">${assignNames[selMode]}</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">${modeNames[d.digits]} • Valor: $${d.priceUsd.toFixed(2)} USD</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${!isCurrent ? `<button onclick="setActiveDynamicAdmin('${d.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-semibold">Activar</button>` : ''}
+              <button onclick="editDynamicForm('${d.id}')" class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-semibold"><i class="fa-solid fa-pen"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setActiveDynamicAdmin(dynId) {
+      appState.activeDynamicId = dynId;
+      saveState();
+      renderAdminDynamics();
+      showToast('Dinámica principal actualizada.', 'success');
+    }
+
+    function editDynamicForm(dynId) {
+      const d = appState.dynamics.find(item => item.id === dynId);
+      if (!d) return;
+      document.getElementById('editDynId').value = d.id;
+      document.getElementById('formDynName').value = d.name;
+      document.getElementById('formDynDesc').value = d.description;
+      document.getElementById('formDynDigits').value = String(d.digits);
+      document.getElementById('formDynPriceUsd').value = d.priceUsd;
+      document.getElementById('formDynSelectionMode').value = d.selectionMode || 'manual';
+      document.getElementById('formDynIsFree').checked = Boolean(d.isFree);
+    }
+
+    function resetDynamicForm() {
+      document.getElementById('editDynId').value = '';
+      document.getElementById('formDynName').value = '';
+      document.getElementById('formDynDesc').value = '';
+      document.getElementById('formDynDigits').value = '2';
+      document.getElementById('formDynPriceUsd').value = '5.00';
+      document.getElementById('formDynSelectionMode').value = 'manual';
+      document.getElementById('formDynIsFree').checked = false;
+    }
+
+    function saveDynamicConfig() {
+      const id = document.getElementById('editDynId').value;
+      const name = document.getElementById('formDynName').value.trim();
+      const description = document.getElementById('formDynDesc').value.trim();
+      const digits = parseInt(document.getElementById('formDynDigits').value, 10);
+      const priceUsd = parseFloat(document.getElementById('formDynPriceUsd').value) || 0;
+      const selectionMode = document.getElementById('formDynSelectionMode').value;
+      const isFree = document.getElementById('formDynIsFree').checked;
+
+      if (!name) {
+        showToast('Escribe un nombre para la dinámica.', 'warning');
+        return;
+      }
+
+      if (id) {
+        const existing = appState.dynamics.find(d => d.id === id);
+        if (existing) {
+          Object.assign(existing, { name, description, digits, priceUsd, selectionMode, isFree });
+        }
+      } else {
+        const newId = 'dyn-' + Date.now();
+        appState.dynamics.push({ id: newId, name, description, digits, priceUsd, selectionMode, isFree });
+        appState.activeDynamicId = newId;
+      }
+
+      saveState();
+      resetDynamicForm();
+      renderAdminDynamics();
+      showToast('Dinámica guardada correctamente.', 'success');
+    }
+
+    /* --- Admin Vendors & Custom Links --- */
+    function renderAdminVendors() {
+      const dynSelect = document.getElementById('vendorLinkDynamicSelect');
+      if (dynSelect.options.length !== appState.dynamics.length) {
+        dynSelect.innerHTML = appState.dynamics.map(d =>
+          `<option value="${d.id}" ${d.id === appState.activeDynamicId ? 'selected' : ''}>${d.name}</option>`
+        ).join('');
+      }
+      const selectedDynId = dynSelect.value || appState.activeDynamicId;
+      const targetDyn = appState.dynamics.find(d => d.id === selectedDynId) || getActiveDynamic();
+      const dynSlug = targetDyn.name.replace(/\s+/g, '-');
+
+      const baseUrl = window.location.origin + window.location.pathname;
+      const listEl = document.getElementById('adminVendorsList');
+
+      listEl.innerHTML = appState.vendors.map(v => {
+        // Calculate approved ticket sales for this vendor
+        let ticketsSold = 0;
+        let grossUsd = 0;
+        appState.orders.forEach(ord => {
+          if (ord.status === 'approved' && ord.vendorCode === v.code) {
+            ticketsSold += ord.numbers.length;
+            grossUsd += ord.totalUsd;
+          }
+        });
+
+        const commUsd = grossUsd * (v.commissionPct / 100);
+        const commBs = commUsd * appState.finance.exchangeRate;
+        const customLink = `${baseUrl}?ref=${encodeURIComponent(v.code)}&dinamica=${encodeURIComponent(dynSlug)}`;
+
+        return `
+          <div class="p-4 rounded-xl bg-black/45 border border-white/10 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <strong class="text-white text-base">${v.name}</strong>
+                <span class="ml-2 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs">${v.code}</span>
+                <span class="text-xs text-gray-400 block mt-0.5">${v.phone || 'Sin teléfono'}</span>
+              </div>
+
+              <!-- Editable Commission Percentage -->
+              <div class="flex items-center gap-2 bg-black/60 px-3 py-1.5 rounded-xl border border-white/10">
+                <span class="text-xs text-gray-300">Comisión:</span>
+                <input type="number" step="0.5" min="0" max="100" value="${v.commissionPct}"
+                  onchange="updateVendorCommission('${v.id}', this.value)"
+                  class="w-16 bg-white/10 rounded-lg px-2 py-1 text-xs font-bold text-theme-primary text-center outline-none" />
+                <span class="text-xs font-bold text-theme-primary">%</span>
+              </div>
+            </div>
+
+            <!-- Stats Grid (Tickets Sold + Commission in USD & Bs) -->
+            <div class="grid grid-cols-3 gap-2 text-center bg-black/40 p-2.5 rounded-xl border border-white/5">
+              <div>
+                <span class="text-[11px] text-gray-400 block">Boletos Vendidos</span>
+                <strong class="text-sm sm:text-base text-white">${ticketsSold}</strong>
+              </div>
+              <div>
+                <span class="text-[11px] text-gray-400 block">Comisión (USD)</span>
+                <strong class="text-sm sm:text-base text-emerald-400">$${commUsd.toFixed(2)}</strong>
+              </div>
+              <div>
+                <span class="text-[11px] text-gray-400 block">Comisión (Bs.)</span>
+                <strong class="text-sm sm:text-base text-theme-primary">Bs. ${commBs.toFixed(2)}</strong>
+              </div>
+            </div>
+
+            <!-- Personalized Vendor Link for Active Dynamic -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input type="text" readonly value="${customLink}" id="vlink-${v.id}"
+                class="flex-1 bg-black/60 border border-white/10 rounded-xl px-3 py-2 text-[11px] font-mono text-gray-300 outline-none" />
+              <button onclick="copyVendorLink('vlink-${v.id}')" class="px-3.5 py-2 rounded-xl btn-gold text-xs font-bold whitespace-nowrap">
+                <i class="fa-regular fa-copy mr-1"></i> Copiar Link (${targetDyn.name})
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addVendor() {
+      const name = document.getElementById('newVendorName').value.trim();
+      const code = document.getElementById('newVendorCode').value.trim().toUpperCase().replace(/\s+/g, '');
+      const phone = document.getElementById('newVendorPhone').value.trim();
+      const commissionPct = parseFloat(document.getElementById('newVendorCommission').value) || 8;
+
+      if (!name || !code) {
+        showToast('Completa el nombre y código del vendedor.', 'warning');
+        return;
+      }
+
+      appState.vendors.push({
+        id: 'v-' + Date.now(),
+        name,
+        code,
+        phone,
+        commissionPct
+      });
+      saveState();
+      document.getElementById('newVendorName').value = '';
+      document.getElementById('newVendorCode').value = '';
+      document.getElementById('newVendorPhone').value = '';
+      renderAdminVendors();
+      showToast(`Vendedor ${name} creado con ${commissionPct}% de comisión.`, 'success');
+    }
+
+    function updateVendorCommission(vendorId, newPct) {
+      const v = appState.vendors.find(item => item.id === vendorId);
+      if (!v) return;
+      v.commissionPct = parseFloat(newPct) || 0;
+      saveState();
+      renderAdminVendors();
+      showToast(`Comisión de ${v.name} actualizada a ${v.commissionPct}%.`, 'success');
+    }
+
+    function copyVendorLink(inputId) {
+      const input = document.getElementById(inputId);
+      input.select();
+      document.execCommand('copy');
+      showToast('Enlace personalizado copiado al portapapeles.', 'success');
+    }
+
+    /* --- Admin Gateways & Finance --- */
+    function renderAdminGateways() {
+      const editor = document.getElementById('adminGatewaysEditor');
+      editor.innerHTML = Object.values(appState.gateways).map(gw => `
+        <div class="p-4 rounded-xl bg-black/45 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-white flex items-center gap-2">
+              <i class="fa-solid ${gw.icon} text-theme-primary"></i> ${gw.name}
+            </span>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <span class="text-xs text-gray-400">${gw.enabled ? 'Activa' : 'Inactiva'}</span>
+              <input type="checkbox" id="gw-enabled-${gw.id}" ${gw.enabled ? 'checked' : ''} class="w-5 h-5 accent-amber-500" />
+            </label>
+          </div>
+          <textarea id="gw-details-${gw.id}" rows="3" class="w-full bg-black/50 border border-white/15 rounded-xl p-2.5 text-xs text-gray-200 outline-none">${gw.details}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function saveGatewaysConfig() {
+      Object.keys(appState.gateways).forEach(key => {
+        appState.gateways[key].enabled = document.getElementById(`gw-enabled-${key}`).checked;
+        appState.gateways[key].details = document.getElementById(`gw-details-${key}`).value;
+      });
+      saveState();
+      renderAdminGateways();
+      showToast('Pasarelas de pago actualizadas.', 'success');
+    }
+
+    function saveFinanceConfig() {
+      appState.finance.exchangeRate = parseFloat(document.getElementById('cfgExchangeRate').value) || 48.50;
+      appState.finance.showUsd = document.getElementById('cfgShowUsd').checked;
+      appState.finance.showBs = document.getElementById('cfgShowBs').checked;
+      saveState();
+      renderAdminVendors();
+      showToast('Tasa de cambio y visibilidad de monedas guardadas.', 'success');
+    }
+
+    /* --- Admin Branding, Palette, Awarded & Socials --- */
+    function populateBrandingAndFinanceInputs() {
+      document.getElementById('cfgExchangeRate').value = appState.finance.exchangeRate;
+      document.getElementById('cfgShowUsd').checked = appState.finance.showUsd;
+      document.getElementById('cfgShowBs').checked = appState.finance.showBs;
+
+      document.getElementById('cfgHeroTitle').value = appState.branding.heroTitle;
+      document.getElementById('cfgHeroSubtitle').value = appState.branding.heroSubtitle;
+
+      document.getElementById('pickColorPrimary').value = appState.branding.colors.primary;
+      document.getElementById('pickColorSecondary').value = appState.branding.colors.secondary;
+      document.getElementById('pickColorBg').value = appState.branding.colors.bg;
+      document.getElementById('pickColorCard').value = appState.branding.colors.card;
+
+      document.getElementById('cfgInstagramUrl').value = appState.socials.instagram;
+      document.getElementById('cfgFacebookUrl').value = appState.socials.facebook;
+      document.getElementById('cfgSupportPhone').value = appState.socials.supportPhone;
+      document.getElementById('cfgShowTopBuyers').checked = appState.socials.showTopBuyers;
+
+      if (appState.branding.logoBase64) {
+        document.getElementById('adminLogoPreview').innerHTML = `<img src="${appState.branding.logoBase64}" class="w-full h-full object-cover" />`;
+      }
+      if (appState.branding.bannerBase64) {
+        document.getElementById('adminBannerPreview').innerHTML = `<img src="${appState.branding.bannerBase64}" class="w-full h-full object-cover" />`;
+      }
+    }
+
+    function uploadBrandImage(event, type) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        if (type === 'logo') {
+          appState.branding.logoBase64 = e.target.result;
+          document.getElementById('adminLogoPreview').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover" />`;
+        } else {
+          appState.branding.bannerBase64 = e.target.result;
+          document.getElementById('adminBannerPreview').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover" />`;
+        }
+        saveState();
+        applyThemeAndBranding();
+        showToast(type === 'logo' ? 'Logotipo actualizado desde galería.' : 'Banner principal actualizado.', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearBrandImage(type) {
+      if (type === 'logo') {
+        appState.branding.logoBase64 = '';
+        document.getElementById('adminLogoPreview').innerHTML = `<i class="fa-solid fa-crown text-2xl text-theme-primary"></i>`;
+      } else {
+        appState.branding.bannerBase64 = '';
+        document.getElementById('adminBannerPreview').innerHTML = `<span class="text-[11px] text-gray-500">Fondo oscuro elegante</span>`;
+      }
+      saveState();
+      applyThemeAndBranding();
+      showToast('Imagen restaurada.', 'info');
+    }
+
+    function saveHeroTexts() {
+      appState.branding.heroTitle = document.getElementById('cfgHeroTitle').value.trim() || 'GANA CON CELIANNYS';
+      appState.branding.heroSubtitle = document.getElementById('cfgHeroSubtitle').value.trim();
+      saveState();
+      applyThemeAndBranding();
+      showToast('Textos del banner guardados.', 'success');
+    }
+
+    function applyColorPreset(primary, secondary, bg, card) {
+      document.getElementById('pickColorPrimary').value = primary;
+      document.getElementById('pickColorSecondary').value = secondary;
+      document.getElementById('pickColorBg').value = bg;
+      document.getElementById('pickColorCard').value = card;
+      updateLivePalette();
+    }
+
+    function updateLivePalette() {
+      appState.branding.colors = {
+        primary: document.getElementById('pickColorPrimary').value,
+        secondary: document.getElementById('pickColorSecondary').value,
+        bg: document.getElementById('pickColorBg').value,
+        card: document.getElementById('pickColorCard').value
+      };
+      applyThemeAndBranding();
+    }
+
+    function savePaletteConfig() {
+      updateLivePalette();
+      saveState();
+      showToast('Paleta de colores guardada.', 'success');
+    }
+
+    function renderAdminAwarded() {
+      const container = document.getElementById('adminAwardedList');
+      container.innerHTML = appState.awardedNumbers.map(aw => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl bg-black/45 border border-white/10 text-xs">
+          <span><strong class="text-amber-300">#${aw.number}</strong> — ${aw.dynamicName} (${aw.prize})</span>
+          <button onclick="removeAwardedNumber('${aw.id}')" class="text-rose-400 hover:text-rose-300 px-2"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      `).join('');
+    }
+
+    function addAwardedNumber() {
+      const dynamicName = document.getElementById('newAwardDynamic').value.trim() || 'Dinámica Oficial';
+      const number = document.getElementById('newAwardNumber').value.trim();
+      const prize = document.getElementById('newAwardPrize').value.trim() || 'Número Premiado';
+      if (!number) {
+        showToast('Ingresa el número premiado.', 'warning');
+        return;
+      }
+      appState.awardedNumbers.unshift({ id: 'aw-' + Date.now(), dynamicName, number, prize });
+      saveState();
+      document.getElementById('newAwardNumber').value = '';
+      document.getElementById('newAwardPrize').value = '';
+      renderAdminAwarded();
+      showToast('Número premiado publicado.', 'success');
+    }
+
+    function removeAwardedNumber(id) {
+      appState.awardedNumbers = appState.awardedNumbers.filter(a => a.id !== id);
+      saveState();
+      renderAdminAwarded();
+    }
+
+    function saveSocialConfig() {
+      appState.socials.instagram = document.getElementById('cfgInstagramUrl').value.trim();
+      appState.socials.facebook = document.getElementById('cfgFacebookUrl').value.trim();
+      appState.socials.supportPhone = document.getElementById('cfgSupportPhone').value.trim() || '0412 9917196';
+      appState.socials.showTopBuyers = document.getElementById('cfgShowTopBuyers').checked;
+      saveState();
+      applyThemeAndBranding();
+      showToast('Redes sociales y número de soporte guardados.', 'success');
+    }
+
+    function resetFactoryData() {
+      const keptPassword = appState.adminPassword;
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(defaultState));
+      appState.adminPassword = keptPassword; // keep the admin's own password when restoring demo data
+      selectedTickets = [];
+      saveState();
+      renderAllAdminUI();
+      renderAllClientUI();
+      showToast('Datos restaurados a la configuración inicial.', 'info');
+    }
+
+    /* ==========================================================================
+       NON-INTRUSIVE TOAST NOTIFICATIONS (REPLACES alert/confirm)
+       ========================================================================== */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100',
+        warning: 'border-amber-400/50 bg-amber-950/90 text-amber-100',
+        info: 'border-white/20 bg-zinc-900/95 text-gray-100'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        warning: 'fa-triangle-exclamation text-amber-400',
+        info: 'fa-circle-info text-sky-400'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto p-3.5 rounded-xl border shadow-2xl backdrop-blur-md flex items-center gap-2.5 text-xs sm:text-sm transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    /* ==========================================================================
+       INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      handleUrlParameters();
+      cleanExpiredReservations();
+      renderAllClientUI();
+      updateCountdownTimers();
+    });
+  </script>
+</body>
+</html>
