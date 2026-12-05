@@ -2267,6 +2267,77 @@
         createdAt: Date.now()
       };
 
+      try {
+  if (!window.supabaseClient) {
+    window.supabaseClient = window.supabase.createClient(
+      "https://xywzyxgjghuhlrnuhcrq.supabase.co",
+      "sb_publishable_t2_u3RsyRaF4QmaLf7N-xg_N7aRrlI7"
+    );
+  }
+
+  let receiptPublicUrl = "";
+  if (!dyn.isFree && uploadedReceiptBase64) {
+    const base64Parts = uploadedReceiptBase64.split(",");
+    const mimeMatch = base64Parts[0].match(/:(.*?);/);
+    const mimeType = mimeMatch ? mimeMatch[1] : "image/jpeg";
+    const extension = mimeType.split("/")[1] || "jpg";
+    const byteCharacters = atob(base64Parts[1] || base64Parts[0]);
+    const byteNumbers = new Array(byteCharacters.length);
+
+    for (let i = 0; i < byteCharacters.length; i++) {
+      byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+
+    const blob = new Blob([new Uint8Array(byteNumbers)], { type: mimeType });
+    const sorteoSlug = String(appState.activeDynamicId || "sorteo").replace(/[^a-zA-Z0-9_-]/g, "_");
+    const numerosSlug = String(finalAssignedNumbers || "boleto").replace(/[^a-zA-Z0-9_-]/g, "_");
+    const rutaArchivo = `${sorteoSlug}/boleto-${numerosSlug}-${Date.now()}.${extension}`;
+
+    const { error: uploadError } = await window.supabaseClient.storage
+      .from("comprobantes")
+      .upload(rutaArchivo, blob, { contentType: mimeType, upsert: false });
+
+    if (uploadError) {
+      throw uploadError;
+    }
+
+    const { data: urlData } = window.supabaseClient.storage
+      .from("comprobantes")
+      .getPublicUrl(rutaArchivo);
+
+    receiptPublicUrl = urlData?.publicUrl || "";
+  }
+
+  const numerosLista = Array.isArray(finalAssignedNumbers)
+    ? finalAssignedNumbers
+    : String(finalAssignedNumbers || "")
+        .split(",")
+        .map((n) => n.trim())
+        .filter(Boolean);
+
+  if (numerosLista.length > 0) {
+    const { error: boletoError } = await window.supabaseClient
+      .from("boletos")
+      .update({
+        estado: "apartado",
+        participante: buyerName,
+        telefono: buyerPhone,
+        comprobante_url: receiptPublicUrl,
+        sorteo_id: appState.activeDynamicId || null
+      })
+      .in("numero", numerosLista);
+
+    if (boletoError) {
+      throw boletoError;
+    }
+  }
+} catch (supabaseErr) {
+  console.error("Error guardando en Supabase:", supabaseErr);
+  if (typeof showToast === "function") {
+    showToast("No se pudo guardar en Supabase. Revisa tu conexión o políticas.", "warning");
+  }
+  return;
+}
       appState.orders.unshift(newOrder);
       // Remove temporary reservation since order is now registered
       appState.reservations = appState.reservations.filter(r => r.sessionOwner !== currentSessionId);
