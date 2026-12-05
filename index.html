@@ -2983,3 +2983,63 @@
   </script>
 </body>
 </html>
+<!-- 1. Incluye el SDK de Supabase (dentro de <head> o antes de cerrar </body>) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  // 2. Inicializa el cliente con tus credenciales de Gana con Celiannys
+  const SUPABASE_URL = "https://xywzyxgjghuhlrnuhcrq.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_t2_u3RsyRaF4QmaLf7N-xg_N7aRrlI7";
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+  // Ejemplo: consultar boletos desde la tabla 'boletos'
+  async function obtenerBoletos(sorteoId) {
+    const { data, error } = await supabaseClient
+      .from("boletos")
+      .select("*")
+      .eq("sorteo_id", sorteoId);
+
+    if (error) {
+      console.error("Error al leer boletos:", error);
+      return [];
+    }
+    return data;
+  }
+
+  // Ejemplo: subir comprobante al bucket 'comprobantes' y apartar boleto
+  async function apartarBoletoConComprobante({ boletoId, sorteoId, participante, telefono, archivoComprobante }) {
+    const extension = archivoComprobante.name.split(".").pop();
+    const rutaArchivo = `${sorteoId}/boleto-${boletoId}-${Date.now()}.${extension}`;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("comprobantes")
+      .upload(rutaArchivo, archivoComprobante);
+
+    if (uploadError) {
+      console.error("Error al subir comprobante:", uploadError);
+      throw uploadError;
+    }
+
+    const { data: urlData } = supabaseClient.storage
+      .from("comprobantes")
+      .getPublicUrl(rutaArchivo);
+
+    const { data, error } = await supabaseClient
+      .from("boletos")
+      .update({
+        estado: "apartado",
+        participante,
+        telefono,
+        comprobante_url: urlData.publicUrl
+      })
+      .eq("id", boletoId)
+      .select();
+
+    if (error) {
+      console.error("Error al actualizar boleto:", error);
+      throw error;
+    }
+    return data;
+  }
+</script>
+</body>
