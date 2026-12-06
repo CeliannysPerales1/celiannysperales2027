@@ -2216,7 +2216,7 @@
       reader.readAsDataURL(file);
     }
 
-    function submitParticipationOrder(event) {
+    async function submitParticipationOrder(event) {
       event.preventDefault();
       const dyn = getActiveDynamic();
       const isBlindRandom = isCurrentlyInBlindRandomMode(dyn);
